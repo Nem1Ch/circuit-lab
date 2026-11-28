@@ -1,0 +1,26 @@
+{
+  "components": [
+    {"id": "CLK", "type": "CLOCK", "x": 20, "y": 160},
+    {"id": "H", "type": "HIGH", "x": 20, "y": 40},
+    {"id": "t0", "type": "TFF", "x": 140, "y": 40},
+    {"id": "t1", "type": "TFF", "x": 280, "y": 140},
+    {"id": "a", "type": "AND", "x": 280, "y": 260},
+    {"id": "t2", "type": "TFF", "x": 420, "y": 240},
+    {"id": "Q2", "type": "LED", "x": 560, "y": 40},
+    {"id": "Q1", "type": "LED", "x": 560, "y": 160},
+    {"id": "Q0", "type": "LED", "x": 560, "y": 280}
+  ],
+  "wires": [
+    {"from": "H.out0", "to": "t0.in0"},
+    {"from": "CLK.out0", "to": "t0.in1"},
+    {"from": "t0.out0", "to": "t1.in0"},
+    {"from": "CLK.out0", "to": "t1.in1"},
+    {"from": "t0.out0", "to": "a.in0"},
+    {"from": "t1.out0", "to": "a.in1"},
+    {"from": "a.out0", "to": "t2.in0"},
+    {"from": "CLK.out0", "to": "t2.in1"},
+    {"from": "t0.out0", "to": "Q0.in0"},
+    {"from": "t1.out0", "to": "Q1.in0"},
+    {"from": "t2.out0", "to": "Q2.in0"}
+  ]
+}

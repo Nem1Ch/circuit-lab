@@ -1,0 +1,382 @@
+{
+ "components": [
+  {
+   "id": "x1",
+   "type": "SWITCH",
+   "x": 385,
+   "y": 260,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -4,
+     -16,
+     26,
+     22
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      26,
+      -6
+     ]
+    ]
+   },
+   "label": "x_1"
+  },
+  {
+   "id": "x2",
+   "type": "SWITCH",
+   "x": 385,
+   "y": 306,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -4,
+     -16,
+     26,
+     22
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      26,
+      -6
+     ]
+    ]
+   },
+   "label": "x_2"
+  },
+  {
+   "id": "x3",
+   "type": "SWITCH",
+   "x": 386,
+   "y": 376,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -4,
+     -16,
+     26,
+     22
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      26,
+      -6
+     ]
+    ]
+   },
+   "label": "x_3"
+  },
+  {
+   "id": "x4",
+   "type": "SWITCH",
+   "x": 386,
+   "y": 446,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -4,
+     -16,
+     26,
+     22
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      26,
+      -6
+     ]
+    ]
+   },
+   "label": "x_4"
+  },
+  {
+   "id": "v2",
+   "type": "SWITCH",
+   "x": 387,
+   "y": 502,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -4,
+     -16,
+     26,
+     22
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      24,
+      -6
+     ]
+    ]
+   },
+   "label": "v_2"
+  },
+  {
+   "id": "v1",
+   "type": "SWITCH",
+   "x": 387,
+   "y": 557,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -4,
+     -16,
+     26,
+     22
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      24,
+      -5
+     ]
+    ]
+   },
+   "label": "v_1"
+  },
+  {
+   "id": "F",
+   "type": "LED",
+   "x": 721,
+   "y": 362,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -4,
+     -16,
+     26,
+     22
+    ],
+    "v": [
+     16,
+     -12
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -12,
+      -4
+     ]
+    ],
+    "outs": []
+   }
+  },
+  {
+   "id": "not_n2",
+   "type": "NOT",
+   "x": 495,
+   "y": 481,
+   "slot": "n2",
+   "geo": {
+    "w": 33,
+    "h": 34,
+    "ins": [
+     15
+    ],
+    "outs": [
+     15.5
+    ],
+    "invR": 3.5,
+    "invDx": 0,
+    "labelDx": 10,
+    "labelDy": 19,
+    "fs": 14
+   }
+  },
+  {
+   "id": "not_n1",
+   "type": "NOT",
+   "x": 494,
+   "y": 537,
+   "slot": "n1",
+   "geo": {
+    "w": 33,
+    "h": 33,
+    "ins": [
+     15
+    ],
+    "outs": [
+     13
+    ],
+    "invR": 3.5,
+    "invDx": 0,
+    "labelDx": 10,
+    "labelDy": 19,
+    "fs": 14
+   }
+  },
+  {
+   "id": "andor43_ao",
+   "type": "ANDOR43",
+   "x": 607,
+   "y": 242,
+   "slot": "ao",
+   "geo": {
+    "w": 69,
+    "h": 243,
+    "ins": [
+     12,
+     23,
+     36,
+     58,
+     82,
+     94,
+     128,
+     151,
+     163,
+     198,
+     209,
+     220
+    ],
+    "outs": [
+     116
+    ],
+    "deco": [
+     {
+      "t": "line",
+      "x1": 43,
+      "y1": 0,
+      "x2": 43,
+      "y2": 243
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 53,
+      "x2": 43,
+      "y2": 53
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 116,
+      "x2": 43,
+      "y2": 116
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 179,
+      "x2": 43,
+      "y2": 179
+     },
+     {
+      "t": "text",
+      "s": "&",
+      "x": 18,
+      "y": 47,
+      "fs": 19
+     },
+     {
+      "t": "text",
+      "s": "&",
+      "x": 18,
+      "y": 98,
+      "fs": 19
+     },
+     {
+      "t": "text",
+      "s": "&",
+      "x": 18,
+      "y": 157,
+      "fs": 19
+     },
+     {
+      "t": "text",
+      "s": "&",
+      "x": 18,
+      "y": 216,
+      "fs": 19
+     },
+     {
+      "t": "text",
+      "s": "1",
+      "x": 53,
+      "y": 122,
+      "fs": 18,
+      "bold": true
+     }
+    ]
+   }
+  }
+ ],
+ "wires": [
+  {
+   "from": "x1.out0",
+   "to": "andor43_ao.in0"
+  },
+  {
+   "from": "x2.out0",
+   "to": "andor43_ao.in3"
+  },
+  {
+   "from": "x3.out0",
+   "to": "andor43_ao.in6"
+  },
+  {
+   "from": "x4.out0",
+   "to": "andor43_ao.in9"
+  },
+  {
+   "from": "v2.out0",
+   "to": "not_n2.in0"
+  },
+  {
+   "from": "v1.out0",
+   "to": "not_n1.in0"
+  },
+  {
+   "from": "not_n2.out0",
+   "to": "andor43_ao.in1"
+  },
+  {
+   "from": "not_n2.out0",
+   "to": "andor43_ao.in4"
+  },
+  {
+   "from": "not_n1.out0",
+   "to": "andor43_ao.in2"
+  },
+  {
+   "from": "not_n1.out0",
+   "to": "andor43_ao.in7"
+  },
+  {
+   "from": "v1.out0",
+   "to": "andor43_ao.in5"
+  },
+  {
+   "from": "v1.out0",
+   "to": "andor43_ao.in11"
+  },
+  {
+   "from": "v2.out0",
+   "to": "andor43_ao.in8"
+  },
+  {
+   "from": "v2.out0",
+   "to": "andor43_ao.in10"
+  },
+  {
+   "from": "andor43_ao.out0",
+   "to": "F.in0"
+  }
+ ]
+}

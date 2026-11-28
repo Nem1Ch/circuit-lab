@@ -1,0 +1,163 @@
+{
+ "components": [
+  {
+   "id": "C",
+   "type": "SWITCH",
+   "x": 36,
+   "y": 152,
+   "geo": {
+    "fs": 14,
+    "box": [
+     -2,
+     -16,
+     40,
+     22
+    ],
+    "ghost": true,
+    "ins": [],
+    "outs": [
+     [
+      -1,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "Q",
+   "type": "LED",
+   "x": 245,
+   "y": 175,
+   "geo": {
+    "fs": 22,
+    "box": [
+     -4,
+     -20,
+     26,
+     26
+    ],
+    "v": [
+     22,
+     -14
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [
+     [
+      37,
+      9
+     ]
+    ],
+    "outs": []
+   }
+  },
+  {
+   "id": "/Q",
+   "type": "LED",
+   "x": 245,
+   "y": 253,
+   "geo": {
+    "fs": 22,
+    "box": [
+     -4,
+     -20,
+     26,
+     26
+    ],
+    "v": [
+     22,
+     -16
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [
+     [
+      37,
+      9
+     ]
+    ],
+    "outs": []
+   },
+   "label": "~Q"
+  },
+  {
+   "id": "dffc_ff",
+   "type": "DFFC",
+   "x": 97,
+   "y": 130,
+   "slot": "ff",
+   "geo": {
+    "w": 124,
+    "h": 186,
+    "ins": [
+     30,
+     155
+    ],
+    "outs": [
+     54,
+     132
+    ],
+    "invR": 6.5,
+    "invDx": 0,
+    "deco": [
+     {
+      "t": "line",
+      "x1": 39,
+      "y1": 0,
+      "x2": 39,
+      "y2": 186,
+      "w": 4
+     },
+     {
+      "t": "dyn",
+      "x": 1,
+      "y": 30,
+      "s": 6
+     },
+     {
+      "t": "text",
+      "s": "C",
+      "x": 14,
+      "y": 40,
+      "fs": 22,
+      "sans": true
+     },
+     {
+      "t": "text",
+      "s": "D",
+      "x": 14,
+      "y": 166,
+      "fs": 22,
+      "sans": true
+     },
+     {
+      "t": "text",
+      "s": "T",
+      "x": 72,
+      "y": 40,
+      "fs": 22,
+      "sans": true
+     }
+    ]
+   }
+  }
+ ],
+ "wires": [
+  {
+   "from": "C.out0",
+   "to": "dffc_ff.in0"
+  },
+  {
+   "from": "dffc_ff.out0",
+   "to": "Q.in0"
+  },
+  {
+   "from": "dffc_ff.out1",
+   "to": "/Q.in0"
+  },
+  {
+   "from": "dffc_ff.out1",
+   "to": "dffc_ff.in1"
+  }
+ ]
+}

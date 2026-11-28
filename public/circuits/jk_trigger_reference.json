@@ -1,0 +1,280 @@
+{
+ "components": [
+  {
+   "id": "J",
+   "type": "SWITCH",
+   "x": 36,
+   "y": 235,
+   "geo": {
+    "fs": 15,
+    "italic": true,
+    "box": [
+     -4,
+     -14,
+     26,
+     20
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      20,
+      -6
+     ]
+    ]
+   },
+   "label": "Jⁿ"
+  },
+  {
+   "id": "C",
+   "type": "SWITCH",
+   "x": 36,
+   "y": 298,
+   "geo": {
+    "fs": 15,
+    "italic": true,
+    "box": [
+     -4,
+     -14,
+     26,
+     20
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      20,
+      -6
+     ]
+    ]
+   },
+   "label": "Cⁿ"
+  },
+  {
+   "id": "K",
+   "type": "SWITCH",
+   "x": 36,
+   "y": 359,
+   "geo": {
+    "fs": 15,
+    "italic": true,
+    "box": [
+     -4,
+     -14,
+     26,
+     20
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      18,
+      -6
+     ]
+    ]
+   },
+   "label": "Kⁿ"
+  },
+  {
+   "id": "Q",
+   "type": "LED",
+   "x": 352,
+   "y": 247,
+   "geo": {
+    "fs": 15,
+    "italic": true,
+    "box": [
+     -4,
+     -14,
+     26,
+     20
+    ],
+    "v": [
+     16,
+     -12
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -6,
+      -7
+     ]
+    ],
+    "outs": []
+   }
+  },
+  {
+   "id": "/Q",
+   "type": "LED",
+   "x": 352,
+   "y": 340,
+   "geo": {
+    "fs": 15,
+    "italic": true,
+    "box": [
+     -4,
+     -14,
+     26,
+     20
+    ],
+    "v": [
+     16,
+     -14
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -6,
+      -6
+     ]
+    ],
+    "outs": []
+   },
+   "label": "~Q"
+  },
+  {
+   "id": "nand3_n1",
+   "type": "NAND3",
+   "x": 125,
+   "y": 202,
+   "slot": "n1",
+   "geo": {
+    "w": 41,
+    "h": 57,
+    "ins": [
+     12,
+     27,
+     42
+    ],
+    "outs": [
+     27
+    ],
+    "invR": 3.5,
+    "invDx": 0,
+    "labelDx": 18,
+    "labelDy": 18,
+    "fs": 13
+   }
+  },
+  {
+   "id": "nand3_n2",
+   "type": "NAND3",
+   "x": 125,
+   "y": 323,
+   "slot": "n2",
+   "geo": {
+    "w": 41,
+    "h": 56,
+    "ins": [
+     15,
+     30,
+     45
+    ],
+    "outs": [
+     26
+    ],
+    "invR": 3.5,
+    "invDx": 0,
+    "labelDx": 18,
+    "labelDy": 18,
+    "fs": 13
+   }
+  },
+  {
+   "id": "nand_g3",
+   "type": "NAND",
+   "x": 249,
+   "y": 214,
+   "slot": "g3",
+   "geo": {
+    "w": 41,
+    "h": 56,
+    "ins": [
+     15,
+     42
+    ],
+    "outs": [
+     26
+    ],
+    "invR": 3.5,
+    "invDx": 0,
+    "labelDx": 18,
+    "labelDy": 18,
+    "fs": 13
+   }
+  },
+  {
+   "id": "nand_g4",
+   "type": "NAND",
+   "x": 249,
+   "y": 308,
+   "slot": "g4",
+   "geo": {
+    "w": 41,
+    "h": 56,
+    "ins": [
+     15,
+     41
+    ],
+    "outs": [
+     26
+    ],
+    "invR": 3.5,
+    "invDx": 0,
+    "labelDx": 18,
+    "labelDy": 18,
+    "fs": 13
+   }
+  }
+ ],
+ "wires": [
+  {
+   "from": "J.out0",
+   "to": "nand3_n1.in1"
+  },
+  {
+   "from": "K.out0",
+   "to": "nand3_n2.in1"
+  },
+  {
+   "from": "C.out0",
+   "to": "nand3_n1.in2"
+  },
+  {
+   "from": "C.out0",
+   "to": "nand3_n2.in0"
+  },
+  {
+   "from": "nand3_n1.out0",
+   "to": "nand_g3.in0"
+  },
+  {
+   "from": "nand3_n2.out0",
+   "to": "nand_g4.in1"
+  },
+  {
+   "from": "nand_g3.out0",
+   "to": "Q.in0"
+  },
+  {
+   "from": "nand_g4.out0",
+   "to": "/Q.in0"
+  },
+  {
+   "from": "nand_g3.out0",
+   "to": "nand_g4.in0"
+  },
+  {
+   "from": "nand_g4.out0",
+   "to": "nand_g3.in1"
+  },
+  {
+   "from": "nand_g4.out0",
+   "to": "nand3_n1.in0"
+  },
+  {
+   "from": "nand_g3.out0",
+   "to": "nand3_n2.in2"
+  }
+ ]
+}

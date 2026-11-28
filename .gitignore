@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# исходники видео большие — в репозиторий кладём только сжатые из public/video
+videos_raw/

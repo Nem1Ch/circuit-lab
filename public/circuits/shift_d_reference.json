@@ -1,0 +1,360 @@
+{
+ "components": [
+  {
+   "id": "D",
+   "type": "SWITCH",
+   "x": 66,
+   "y": 125,
+   "geo": {
+    "fs": 22,
+    "italic": true,
+    "box": [
+     -4,
+     -16,
+     24,
+     22
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      -1,
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C",
+   "type": "SWITCH",
+   "x": 66,
+   "y": 213,
+   "geo": {
+    "fs": 22,
+    "italic": true,
+    "box": [
+     -4,
+     -16,
+     24,
+     22
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      -1,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "id": "Q0",
+   "type": "LED",
+   "x": 258,
+   "y": 109,
+   "geo": {
+    "fs": 20,
+    "italic": true,
+    "box": [
+     -2,
+     -16,
+     30,
+     22
+    ],
+    "v": [
+     26,
+     -8
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -6,
+      -9
+     ]
+    ],
+    "outs": []
+   },
+   "label": "Q_0"
+  },
+  {
+   "id": "Q1",
+   "type": "LED",
+   "x": 423,
+   "y": 109,
+   "geo": {
+    "fs": 20,
+    "italic": true,
+    "box": [
+     -2,
+     -16,
+     30,
+     22
+    ],
+    "v": [
+     26,
+     -8
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -7,
+      -9
+     ]
+    ],
+    "outs": []
+   },
+   "label": "Q_1"
+  },
+  {
+   "id": "Q2",
+   "type": "LED",
+   "x": 588,
+   "y": 109,
+   "geo": {
+    "fs": 20,
+    "italic": true,
+    "box": [
+     -2,
+     -16,
+     30,
+     22
+    ],
+    "v": [
+     26,
+     -8
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -6,
+      -9
+     ]
+    ],
+    "outs": []
+   },
+   "label": "Q_2"
+  },
+  {
+   "id": "dms_t1",
+   "type": "DMS",
+   "x": 134,
+   "y": 119,
+   "slot": "t1",
+   "geo": {
+    "w": 77,
+    "h": 82,
+    "ins": [
+     17,
+     67
+    ],
+    "outs": [
+     17,
+     66
+    ],
+    "invR": 4,
+    "invDx": 0,
+    "deco": [
+     {
+      "t": "line",
+      "x1": 26,
+      "y1": 0,
+      "x2": 26,
+      "y2": 82,
+      "w": 1.4
+     },
+     {
+      "t": "text",
+      "s": "D",
+      "x": 4,
+      "y": 23,
+      "fs": 21,
+      "italic": true,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "C",
+      "x": 4,
+      "y": 74,
+      "fs": 21,
+      "italic": true,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "TT",
+      "x": 40,
+      "y": 22,
+      "fs": 20,
+      "italic": true,
+      "sans": false,
+      "bold": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "dms_t2",
+   "type": "DMS",
+   "x": 299,
+   "y": 119,
+   "slot": "t2",
+   "geo": {
+    "w": 77,
+    "h": 82,
+    "ins": [
+     17,
+     65
+    ],
+    "outs": [
+     17,
+     66
+    ],
+    "invR": 4,
+    "invDx": 0,
+    "deco": [
+     {
+      "t": "line",
+      "x1": 26,
+      "y1": 0,
+      "x2": 26,
+      "y2": 82,
+      "w": 1.4
+     },
+     {
+      "t": "text",
+      "s": "D",
+      "x": 4,
+      "y": 23,
+      "fs": 21,
+      "italic": true,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "C",
+      "x": 4,
+      "y": 74,
+      "fs": 21,
+      "italic": true,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "TT",
+      "x": 40,
+      "y": 22,
+      "fs": 20,
+      "italic": true,
+      "sans": false,
+      "bold": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "dms_t3",
+   "type": "DMS",
+   "x": 462,
+   "y": 119,
+   "slot": "t3",
+   "geo": {
+    "w": 77,
+    "h": 82,
+    "ins": [
+     17,
+     65
+    ],
+    "outs": [
+     17,
+     66
+    ],
+    "invR": 4,
+    "invDx": 0,
+    "deco": [
+     {
+      "t": "line",
+      "x1": 26,
+      "y1": 0,
+      "x2": 26,
+      "y2": 82,
+      "w": 1.4
+     },
+     {
+      "t": "text",
+      "s": "D",
+      "x": 4,
+      "y": 23,
+      "fs": 21,
+      "italic": true,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "C",
+      "x": 4,
+      "y": 74,
+      "fs": 21,
+      "italic": true,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "TT",
+      "x": 40,
+      "y": 22,
+      "fs": 20,
+      "italic": true,
+      "sans": false,
+      "bold": false
+     }
+    ]
+   }
+  }
+ ],
+ "wires": [
+  {
+   "from": "D.out0",
+   "to": "dms_t1.in0"
+  },
+  {
+   "from": "C.out0",
+   "to": "dms_t1.in1"
+  },
+  {
+   "from": "C.out0",
+   "to": "dms_t2.in1"
+  },
+  {
+   "from": "C.out0",
+   "to": "dms_t3.in1"
+  },
+  {
+   "from": "dms_t1.out0",
+   "to": "dms_t2.in0"
+  },
+  {
+   "from": "dms_t1.out0",
+   "to": "Q0.in0"
+  },
+  {
+   "from": "dms_t2.out0",
+   "to": "dms_t3.in0"
+  },
+  {
+   "from": "dms_t2.out0",
+   "to": "Q1.in0"
+  },
+  {
+   "from": "dms_t3.out0",
+   "to": "Q2.in0"
+  }
+ ]
+}

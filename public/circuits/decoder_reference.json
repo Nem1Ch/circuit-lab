@@ -1,0 +1,491 @@
+{
+ "components": [
+  {
+   "id": "x3",
+   "type": "SWITCH",
+   "x": 856,
+   "y": 250,
+   "geo": {
+    "fs": 14,
+    "italic": true,
+    "box": [
+     -2,
+     -13,
+     13,
+     18
+    ],
+    "v": [
+     2,
+     -14
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "label": "x_3"
+  },
+  {
+   "id": "nx3",
+   "type": "NSRC",
+   "x": 868,
+   "y": 250,
+   "geo": {
+    "fs": 14,
+    "italic": true,
+    "box": [
+     -2,
+     -13,
+     13,
+     18
+    ],
+    "v": [
+     2,
+     -14
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "label": "~x_3",
+   "src": "x3"
+  },
+  {
+   "id": "x2",
+   "type": "SWITCH",
+   "x": 891,
+   "y": 250,
+   "geo": {
+    "fs": 14,
+    "italic": true,
+    "box": [
+     -2,
+     -13,
+     13,
+     18
+    ],
+    "v": [
+     2,
+     -14
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "label": "x_2"
+  },
+  {
+   "id": "nx2",
+   "type": "NSRC",
+   "x": 903,
+   "y": 250,
+   "geo": {
+    "fs": 14,
+    "italic": true,
+    "box": [
+     -2,
+     -13,
+     13,
+     18
+    ],
+    "v": [
+     2,
+     -14
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "label": "~x_2",
+   "src": "x2"
+  },
+  {
+   "id": "x1",
+   "type": "SWITCH",
+   "x": 914,
+   "y": 250,
+   "geo": {
+    "fs": 14,
+    "italic": true,
+    "box": [
+     -2,
+     -13,
+     13,
+     18
+    ],
+    "v": [
+     2,
+     -14
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "label": "x_1"
+  },
+  {
+   "id": "nx1",
+   "type": "NSRC",
+   "x": 926,
+   "y": 250,
+   "geo": {
+    "fs": 14,
+    "italic": true,
+    "box": [
+     -2,
+     -13,
+     13,
+     18
+    ],
+    "v": [
+     2,
+     -14
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "label": "~x_1",
+   "src": "x1"
+  },
+  {
+   "id": "C",
+   "type": "SWITCH",
+   "x": 982,
+   "y": 594,
+   "geo": {
+    "fs": 17,
+    "italic": true,
+    "box": [
+     -4,
+     -15,
+     22,
+     20
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      6,
+      -20
+     ]
+    ]
+   }
+  },
+  {
+   "id": "F0",
+   "type": "LED",
+   "x": 1100,
+   "y": 271,
+   "geo": {
+    "fs": 16,
+    "box": [
+     -2,
+     -14,
+     26,
+     20
+    ],
+    "v": [
+     22,
+     -12
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -9,
+      7
+     ]
+    ],
+    "outs": []
+   },
+   "label": "F_0"
+  },
+  {
+   "id": "F1",
+   "type": "LED",
+   "x": 1100,
+   "y": 340,
+   "geo": {
+    "fs": 16,
+    "box": [
+     -2,
+     -14,
+     26,
+     20
+    ],
+    "v": [
+     22,
+     -12
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -9,
+      7
+     ]
+    ],
+    "outs": []
+   },
+   "label": "F_1"
+  },
+  {
+   "id": "F2",
+   "type": "LED",
+   "x": 1086,
+   "y": 433,
+   "geo": {
+    "fs": 16,
+    "box": [
+     -2,
+     -14,
+     26,
+     20
+    ],
+    "v": [
+     22,
+     -12
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -6,
+      -5
+     ]
+    ],
+    "outs": []
+   },
+   "label": "F_2"
+  },
+  {
+   "id": "F7",
+   "type": "LED",
+   "x": 1100,
+   "y": 503,
+   "geo": {
+    "fs": 16,
+    "box": [
+     -2,
+     -14,
+     26,
+     20
+    ],
+    "v": [
+     22,
+     -12
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -16,
+      17
+     ]
+    ],
+    "outs": []
+   },
+   "label": "F_7"
+  },
+  {
+   "id": "and4_g0",
+   "type": "AND4",
+   "x": 1011,
+   "y": 254,
+   "slot": "g0",
+   "geo": {
+    "w": 35,
+    "h": 58,
+    "ins": [
+     12,
+     24,
+     35,
+     47
+    ],
+    "outs": [
+     24
+    ],
+    "labelDx": 13,
+    "labelDy": 32,
+    "fs": 18
+   }
+  },
+  {
+   "id": "and4_g1",
+   "type": "AND4",
+   "x": 1011,
+   "y": 324,
+   "slot": "g1",
+   "geo": {
+    "w": 35,
+    "h": 58,
+    "ins": [
+     12,
+     23,
+     34,
+     46
+    ],
+    "outs": [
+     23
+    ],
+    "labelDx": 13,
+    "labelDy": 32,
+    "fs": 18
+   }
+  },
+  {
+   "id": "and4_g2",
+   "type": "AND4",
+   "x": 1011,
+   "y": 393,
+   "slot": "g2",
+   "geo": {
+    "w": 35,
+    "h": 58,
+    "ins": [
+     12,
+     23,
+     35,
+     47
+    ],
+    "outs": [
+     35
+    ],
+    "labelDx": 13,
+    "labelDy": 32,
+    "fs": 18
+   }
+  },
+  {
+   "id": "and4_g7",
+   "type": "AND4",
+   "x": 1011,
+   "y": 498,
+   "slot": "g7",
+   "geo": {
+    "w": 35,
+    "h": 58,
+    "ins": [
+     11,
+     22,
+     34,
+     46
+    ],
+    "outs": [
+     22
+    ],
+    "labelDx": 13,
+    "labelDy": 32,
+    "fs": 18
+   }
+  }
+ ],
+ "wires": [
+  {
+   "from": "nx1.out0",
+   "to": "and4_g0.in0"
+  },
+  {
+   "from": "nx2.out0",
+   "to": "and4_g0.in1"
+  },
+  {
+   "from": "nx3.out0",
+   "to": "and4_g0.in2"
+  },
+  {
+   "from": "nx3.out0",
+   "to": "and4_g1.in0"
+  },
+  {
+   "from": "nx2.out0",
+   "to": "and4_g1.in1"
+  },
+  {
+   "from": "x1.out0",
+   "to": "and4_g1.in2"
+  },
+  {
+   "from": "nx3.out0",
+   "to": "and4_g2.in0"
+  },
+  {
+   "from": "x2.out0",
+   "to": "and4_g2.in1"
+  },
+  {
+   "from": "nx1.out0",
+   "to": "and4_g2.in2"
+  },
+  {
+   "from": "x3.out0",
+   "to": "and4_g7.in0"
+  },
+  {
+   "from": "x2.out0",
+   "to": "and4_g7.in1"
+  },
+  {
+   "from": "x1.out0",
+   "to": "and4_g7.in2"
+  },
+  {
+   "from": "C.out0",
+   "to": "and4_g0.in3"
+  },
+  {
+   "from": "C.out0",
+   "to": "and4_g1.in3"
+  },
+  {
+   "from": "C.out0",
+   "to": "and4_g2.in3"
+  },
+  {
+   "from": "C.out0",
+   "to": "and4_g7.in3"
+  },
+  {
+   "from": "and4_g0.out0",
+   "to": "F0.in0"
+  },
+  {
+   "from": "and4_g1.out0",
+   "to": "F1.in0"
+  },
+  {
+   "from": "and4_g2.out0",
+   "to": "F2.in0"
+  },
+  {
+   "from": "and4_g7.out0",
+   "to": "F7.in0"
+  }
+ ]
+}

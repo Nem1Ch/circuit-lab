@@ -1,0 +1,130 @@
+[
+  {
+    "id": "logic",
+    "title": "02. Logic Core",
+    "block": "Логические операции",
+    "icon": "icons/zone-logic.svg",
+    "missions": [
+      {
+        "id": "m_and_basic",
+        "title": "Световой индикатор (AND)"
+      },
+      {
+        "id": "m_xor_basic",
+        "title": "Собери XOR"
+      }
+    ]
+  },
+  {
+    "id": "combo",
+    "title": "03. Combo Works",
+    "block": "Комбинационные схемы",
+    "icon": "icons/zone-combo.svg",
+    "missions": [
+      {
+        "id": "m_mux",
+        "title": "Мультиплексор (рисунок 2.42)"
+      },
+      {
+        "id": "m_demux",
+        "title": "Демультиплексор (рисунок 2.44)"
+      },
+      {
+        "id": "m_decoder",
+        "title": "Дешифратор (рисунок 2.36)"
+      },
+      {
+        "id": "m_encoder",
+        "title": "Шифратор (рисунок 2.38)"
+      }
+    ]
+  },
+  {
+    "id": "memory",
+    "title": "04. Memory Lab",
+    "block": "Последовательностная логика и триггеры",
+    "icon": "icons/zone-memory.svg",
+    "missions": [
+      {
+        "id": "m_rs_async",
+        "title": "Асинхронный RS-триггер (ИЛИ-НЕ)"
+      },
+      {
+        "id": "m_rs_sync",
+        "title": "Синхронный RS-триггер (RSC)"
+      },
+      {
+        "id": "m_d_trigger",
+        "title": "D-триггер"
+      },
+      {
+        "id": "m_t_trigger",
+        "title": "T-триггер (счётный) из D"
+      },
+      {
+        "id": "m_jk_trigger",
+        "title": "Универсальный JK-триггер"
+      },
+      {
+        "id": "m_t_from_jk",
+        "title": "T-триггер из JK (J = K = T)"
+      }
+    ]
+  },
+  {
+    "id": "registers",
+    "title": "05. Register Bay",
+    "block": "Регистры",
+    "icon": "icons/zone-registers.svg",
+    "missions": [
+      {
+        "id": "m_reg_par_d",
+        "title": "Параллельный регистр с однофазным приёмом"
+      },
+      {
+        "id": "m_reg_par_rs",
+        "title": "Параллельный регистр с парафазным приёмом"
+      },
+      {
+        "id": "m_reg_store",
+        "title": "Регистр хранения"
+      },
+      {
+        "id": "m_shift_d",
+        "title": "Регистр сдвига на D-триггерах"
+      },
+      {
+        "id": "m_shift_para_1clk",
+        "title": "Сдвигающий регистр (однотактный)"
+      },
+      {
+        "id": "m_shift_para_2clk",
+        "title": "Сдвигающий регистр (двухтактный)"
+      },
+      {
+        "id": "m_shift_jk_2stage",
+        "title": "Сдвиговый регистр на JK-триггерах"
+      },
+      {
+        "id": "m_shift_par_ser",
+        "title": "Параллельно-последовательный регистр"
+      },
+      {
+        "id": "m_reg_logic",
+        "title": "Логические операции на регистре"
+      }
+    ]
+  },
+  {
+    "id": "counter",
+    "title": "06. Counter Station",
+    "block": "Счётчики",
+    "icon": "icons/zone-counter.svg",
+    "missions": [
+      {
+        "id": "m_counter_m8",
+        "title": "Счёт до семи (M=8)"
+      }
+    ]
+  }
+]

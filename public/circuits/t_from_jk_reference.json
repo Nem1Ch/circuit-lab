@@ -1,0 +1,56 @@
+{
+  "components": [
+    {
+      "id": "T",
+      "type": "SWITCH",
+      "x": 20,
+      "y": 52
+    },
+    {
+      "id": "C",
+      "type": "CLOCK",
+      "x": 20,
+      "y": 162
+    },
+    {
+      "id": "Q",
+      "type": "LED",
+      "x": 540,
+      "y": 64
+    },
+    {
+      "id": "/Q",
+      "type": "LED",
+      "x": 540,
+      "y": 124
+    },
+    {
+      "id": "jk1",
+      "type": "JKFF",
+      "x": 260,
+      "y": 50
+    }
+  ],
+  "wires": [
+    {
+      "from": "T.out0",
+      "to": "jk1.in0"
+    },
+    {
+      "from": "T.out0",
+      "to": "jk1.in1"
+    },
+    {
+      "from": "C.out0",
+      "to": "jk1.in2"
+    },
+    {
+      "from": "jk1.out0",
+      "to": "Q.in0"
+    },
+    {
+      "from": "jk1.out1",
+      "to": "/Q.in0"
+    }
+  ]
+}

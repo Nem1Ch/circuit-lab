@@ -1,0 +1,31 @@
+{
+  "id": "m_counter_m8",
+  "title": "Счёт до семи (M=8)",
+  "zone": "counter",
+  "task": "Собери суммирующий счётчик с модулем M=8: после каждого такта Q2Q1Q0 увеличивается на 1, после 111 — снова 000.",
+  "fixed": [
+    {"id": "CLK", "type": "CLOCK", "x": 20, "y": 160},
+    {"id": "Q2", "type": "LED", "x": 560, "y": 40},
+    {"id": "Q1", "type": "LED", "x": 560, "y": 160},
+    {"id": "Q0", "type": "LED", "x": 560, "y": 280}
+  ],
+  "palette": ["TFF", "DFF", "JKFF", "AND", "HIGH"],
+  "check": {
+    "type": "sequence",
+    "clock": "CLK",
+    "outputs": ["Q2", "Q1", "Q0"],
+    "start": "000",
+    "steps": [
+      {"expect": "001"},
+      {"expect": "010"},
+      {"expect": "011"},
+      {"expect": "100"},
+      {"expect": "101"},
+      {"expect": "110"},
+      {"expect": "111"},
+      {"expect": "000"}
+    ]
+  },
+  "reference": "circuits/counter_m8_reference.json",
+  "why": "Почему для модуля M=8 нужно ровно три триггера?"
+}

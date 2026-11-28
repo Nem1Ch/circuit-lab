@@ -1,0 +1,175 @@
+{
+ "components": [
+  {
+   "id": "R",
+   "type": "SWITCH",
+   "x": 79,
+   "y": 139,
+   "geo": {
+    "fs": 14,
+    "box": [
+     -4,
+     -14,
+     24,
+     22
+    ],
+    "ins": [],
+    "outs": [
+     [
+      2,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S",
+   "type": "SWITCH",
+   "x": 79,
+   "y": 292,
+   "geo": {
+    "fs": 14,
+    "box": [
+     -4,
+     -14,
+     24,
+     22
+    ],
+    "ins": [],
+    "outs": [
+     [
+      0,
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "id": "Q",
+   "type": "LED",
+   "x": 212,
+   "y": 155,
+   "geo": {
+    "fs": 14,
+    "box": [
+     -2,
+     -14,
+     22,
+     20
+    ],
+    "v": [
+     18,
+     -6
+    ],
+    "ins": [
+     [
+      8,
+      9
+     ]
+    ],
+    "outs": []
+   }
+  },
+  {
+   "id": "/Q",
+   "type": "LED",
+   "x": 212,
+   "y": 271,
+   "geo": {
+    "fs": 14,
+    "box": [
+     -2,
+     -16,
+     22,
+     22
+    ],
+    "v": [
+     18,
+     -6
+    ],
+    "ins": [
+     [
+      5,
+      9
+     ]
+    ],
+    "outs": []
+   },
+   "label": "~Q"
+  },
+  {
+   "id": "nor_g1",
+   "type": "NOR",
+   "x": 126,
+   "y": 134,
+   "slot": "g1",
+   "geo": {
+    "w": 54,
+    "h": 64,
+    "ins": [
+     12,
+     48
+    ],
+    "outs": [
+     30
+    ],
+    "invR": 3,
+    "invDx": 0,
+    "labelDx": 19,
+    "labelDy": 21,
+    "fs": 15,
+    "bold": true
+   }
+  },
+  {
+   "id": "nor_g2",
+   "type": "NOR",
+   "x": 126,
+   "y": 244,
+   "slot": "g2",
+   "geo": {
+    "w": 54,
+    "h": 66,
+    "ins": [
+     16,
+     55
+    ],
+    "outs": [
+     36
+    ],
+    "invR": 3,
+    "invDx": 0,
+    "labelDx": 19,
+    "labelDy": 21,
+    "fs": 15,
+    "bold": true
+   }
+  }
+ ],
+ "wires": [
+  {
+   "from": "R.out0",
+   "to": "nor_g1.in0"
+  },
+  {
+   "from": "S.out0",
+   "to": "nor_g2.in1"
+  },
+  {
+   "from": "nor_g1.out0",
+   "to": "Q.in0"
+  },
+  {
+   "from": "nor_g2.out0",
+   "to": "/Q.in0"
+  },
+  {
+   "from": "nor_g1.out0",
+   "to": "nor_g2.in0"
+  },
+  {
+   "from": "nor_g2.out0",
+   "to": "nor_g1.in1"
+  }
+ ]
+}

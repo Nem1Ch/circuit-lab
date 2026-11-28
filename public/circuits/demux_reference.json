@@ -1,0 +1,402 @@
+{
+ "components": [
+  {
+   "id": "F",
+   "type": "SWITCH",
+   "x": 532,
+   "y": 214,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -4,
+     -16,
+     30,
+     24
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      19,
+      -6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "V2",
+   "type": "SWITCH",
+   "x": 529,
+   "y": 296,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -4,
+     -16,
+     30,
+     24
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      25,
+      -6
+     ]
+    ]
+   },
+   "label": "V_2"
+  },
+  {
+   "id": "V1",
+   "type": "SWITCH",
+   "x": 531,
+   "y": 378,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -4,
+     -16,
+     30,
+     24
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      23,
+      -6
+     ]
+    ]
+   },
+   "label": "V_1"
+  },
+  {
+   "id": "x1",
+   "type": "LED",
+   "x": 860,
+   "y": 226,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -2,
+     -16,
+     30,
+     24
+    ],
+    "v": [
+     26,
+     -12
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -4,
+      -5
+     ]
+    ],
+    "outs": []
+   },
+   "label": "x_1"
+  },
+  {
+   "id": "x2",
+   "type": "LED",
+   "x": 860,
+   "y": 281,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -2,
+     -16,
+     30,
+     24
+    ],
+    "v": [
+     26,
+     -12
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -4,
+      -5
+     ]
+    ],
+    "outs": []
+   },
+   "label": "x_2"
+  },
+  {
+   "id": "x3",
+   "type": "LED",
+   "x": 860,
+   "y": 335,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -2,
+     -16,
+     30,
+     24
+    ],
+    "v": [
+     26,
+     -12
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -4,
+      -5
+     ]
+    ],
+    "outs": []
+   },
+   "label": "x_3"
+  },
+  {
+   "id": "x4",
+   "type": "LED",
+   "x": 860,
+   "y": 389,
+   "geo": {
+    "fs": 19,
+    "italic": true,
+    "box": [
+     -2,
+     -16,
+     30,
+     24
+    ],
+    "v": [
+     26,
+     -12
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -4,
+      -5
+     ]
+    ],
+    "outs": []
+   },
+   "label": "x_4"
+  },
+  {
+   "id": "not_n2",
+   "type": "NOT",
+   "x": 594,
+   "y": 276,
+   "slot": "n2",
+   "geo": {
+    "w": 34,
+    "h": 41,
+    "ins": [
+     14
+    ],
+    "outs": [
+     14
+    ],
+    "invOuts": [],
+    "labelDx": 12,
+    "labelDy": 25,
+    "fs": 17
+   }
+  },
+  {
+   "id": "not_n1",
+   "type": "NOT",
+   "x": 594,
+   "y": 344,
+   "slot": "n1",
+   "geo": {
+    "w": 34,
+    "h": 41,
+    "ins": [
+     28
+    ],
+    "outs": [
+     27
+    ],
+    "invOuts": [],
+    "labelDx": 12,
+    "labelDy": 25,
+    "fs": 17
+   }
+  },
+  {
+   "id": "and3_a1",
+   "type": "AND3",
+   "x": 764,
+   "y": 194,
+   "slot": "a1",
+   "geo": {
+    "w": 38,
+    "h": 54,
+    "ins": [
+     14,
+     28,
+     41
+    ],
+    "outs": [
+     27
+    ],
+    "labelDx": 11,
+    "labelDy": 21,
+    "fs": 19,
+    "it": true
+   }
+  },
+  {
+   "id": "and3_a2",
+   "type": "AND3",
+   "x": 764,
+   "y": 248,
+   "slot": "a2",
+   "geo": {
+    "w": 38,
+    "h": 55,
+    "ins": [
+     14,
+     28,
+     42
+    ],
+    "outs": [
+     28
+    ],
+    "labelDx": 11,
+    "labelDy": 21,
+    "fs": 19,
+    "it": true
+   }
+  },
+  {
+   "id": "and3_a3",
+   "type": "AND3",
+   "x": 764,
+   "y": 303,
+   "slot": "a3",
+   "geo": {
+    "w": 38,
+    "h": 55,
+    "ins": [
+     13,
+     27,
+     41
+    ],
+    "outs": [
+     27
+    ],
+    "labelDx": 11,
+    "labelDy": 21,
+    "fs": 19,
+    "it": true
+   }
+  },
+  {
+   "id": "and3_a4",
+   "type": "AND3",
+   "x": 764,
+   "y": 358,
+   "slot": "a4",
+   "geo": {
+    "w": 38,
+    "h": 54,
+    "ins": [
+     13,
+     27,
+     40
+    ],
+    "outs": [
+     26
+    ],
+    "labelDx": 11,
+    "labelDy": 21,
+    "fs": 19,
+    "it": true
+   }
+  }
+ ],
+ "wires": [
+  {
+   "from": "F.out0",
+   "to": "and3_a1.in0"
+  },
+  {
+   "from": "F.out0",
+   "to": "and3_a2.in0"
+  },
+  {
+   "from": "F.out0",
+   "to": "and3_a3.in0"
+  },
+  {
+   "from": "F.out0",
+   "to": "and3_a4.in0"
+  },
+  {
+   "from": "V2.out0",
+   "to": "not_n2.in0"
+  },
+  {
+   "from": "V1.out0",
+   "to": "not_n1.in0"
+  },
+  {
+   "from": "not_n2.out0",
+   "to": "and3_a1.in1"
+  },
+  {
+   "from": "not_n2.out0",
+   "to": "and3_a2.in1"
+  },
+  {
+   "from": "V2.out0",
+   "to": "and3_a3.in1"
+  },
+  {
+   "from": "V2.out0",
+   "to": "and3_a4.in1"
+  },
+  {
+   "from": "not_n1.out0",
+   "to": "and3_a1.in2"
+  },
+  {
+   "from": "not_n1.out0",
+   "to": "and3_a3.in2"
+  },
+  {
+   "from": "V1.out0",
+   "to": "and3_a4.in2"
+  },
+  {
+   "from": "and3_a1.out0",
+   "to": "x1.in0"
+  },
+  {
+   "from": "and3_a2.out0",
+   "to": "x2.in0"
+  },
+  {
+   "from": "and3_a3.out0",
+   "to": "x3.in0"
+  },
+  {
+   "from": "and3_a4.out0",
+   "to": "x4.in0"
+  },
+  {
+   "from": "V1.out0",
+   "to": "and3_a2.in2"
+  }
+ ]
+}

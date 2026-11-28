@@ -1,0 +1,9 @@
+{
+  "components": [
+    {"id": "A", "type": "SWITCH", "x": 20, "y": 60},
+    {"id": "B", "type": "SWITCH", "x": 20, "y": 240},
+    {"id": "Y", "type": "LED", "x": 560, "y": 150},
+    {"id": "a1", "type": "AND", "x": 280, "y": 130}
+  ],
+  "wires": [{"from": "A.out0", "to": "a1.in0"}, {"from": "B.out0", "to": "a1.in1"}, {"from": "a1.out0", "to": "Y.in0"}]
+}

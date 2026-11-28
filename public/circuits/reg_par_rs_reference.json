@@ -1,0 +1,657 @@
+{
+ "components": [
+  {
+   "id": "an",
+   "type": "SWITCH",
+   "x": 119,
+   "y": 61,
+   "geo": {
+    "fs": 22,
+    "box": [
+     -4,
+     -18,
+     26,
+     24
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      1,
+      7
+     ]
+    ]
+   },
+   "label": "a_n"
+  },
+  {
+   "id": "nan",
+   "type": "NSRC",
+   "x": 120,
+   "y": 134,
+   "geo": {
+    "fs": 22,
+    "box": [
+     -4,
+     -18,
+     26,
+     24
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "label": "~a_n",
+   "src": "an"
+  },
+  {
+   "id": "a2",
+   "type": "SWITCH",
+   "x": 385,
+   "y": 56,
+   "geo": {
+    "fs": 22,
+    "box": [
+     -4,
+     -18,
+     26,
+     24
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "label": "a_2"
+  },
+  {
+   "id": "na2",
+   "type": "NSRC",
+   "x": 385,
+   "y": 133,
+   "geo": {
+    "fs": 22,
+    "box": [
+     -4,
+     -18,
+     26,
+     24
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "label": "~a_2",
+   "src": "a2"
+  },
+  {
+   "id": "a1",
+   "type": "SWITCH",
+   "x": 648,
+   "y": 55,
+   "geo": {
+    "fs": 22,
+    "box": [
+     -4,
+     -18,
+     26,
+     24
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      0,
+      8
+     ]
+    ]
+   },
+   "label": "a_1"
+  },
+  {
+   "id": "na1",
+   "type": "NSRC",
+   "x": 647,
+   "y": 132,
+   "geo": {
+    "fs": 22,
+    "box": [
+     -4,
+     -18,
+     26,
+     24
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      -1,
+      8
+     ]
+    ]
+   },
+   "label": "~a_1",
+   "src": "a1"
+  },
+  {
+   "id": "C",
+   "type": "SWITCH",
+   "x": 121,
+   "y": 184,
+   "geo": {
+    "fs": 22,
+    "box": [
+     -4,
+     -18,
+     26,
+     24
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      2,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "Qn",
+   "type": "LED",
+   "x": 283,
+   "y": 55,
+   "geo": {
+    "fs": 21,
+    "box": [
+     -2,
+     -18,
+     30,
+     24
+    ],
+    "v": [
+     30,
+     -8
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [
+     [
+      27,
+      7
+     ]
+    ],
+    "outs": []
+   },
+   "label": "Q_n"
+  },
+  {
+   "id": "nQn",
+   "type": "LED",
+   "x": 283,
+   "y": 119,
+   "geo": {
+    "fs": 21,
+    "box": [
+     -2,
+     -18,
+     30,
+     24
+    ],
+    "v": [
+     30,
+     -8
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [
+     [
+      29,
+      7
+     ]
+    ],
+    "outs": []
+   },
+   "label": "~Q_n"
+  },
+  {
+   "id": "Q2",
+   "type": "LED",
+   "x": 555,
+   "y": 53,
+   "geo": {
+    "fs": 21,
+    "box": [
+     -2,
+     -18,
+     30,
+     24
+    ],
+    "v": [
+     30,
+     -8
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [
+     [
+      32,
+      7
+     ]
+    ],
+    "outs": []
+   },
+   "label": "Q_2"
+  },
+  {
+   "id": "nQ2",
+   "type": "LED",
+   "x": 555,
+   "y": 117,
+   "geo": {
+    "fs": 21,
+    "box": [
+     -2,
+     -18,
+     30,
+     24
+    ],
+    "v": [
+     30,
+     -8
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [
+     [
+      31,
+      7
+     ]
+    ],
+    "outs": []
+   },
+   "label": "~Q_2"
+  },
+  {
+   "id": "Q1",
+   "type": "LED",
+   "x": 815,
+   "y": 53,
+   "geo": {
+    "fs": 21,
+    "box": [
+     -2,
+     -18,
+     30,
+     24
+    ],
+    "v": [
+     30,
+     -8
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [
+     [
+      26,
+      8
+     ]
+    ],
+    "outs": []
+   },
+   "label": "Q_1"
+  },
+  {
+   "id": "nQ1",
+   "type": "LED",
+   "x": 815,
+   "y": 117,
+   "geo": {
+    "fs": 21,
+    "box": [
+     -2,
+     -18,
+     30,
+     24
+    ],
+    "v": [
+     30,
+     -8
+    ],
+    "sans": true,
+    "normal": true,
+    "ins": [
+     [
+      25,
+      7
+     ]
+    ],
+    "outs": []
+   },
+   "label": "~Q_1"
+  },
+  {
+   "id": "rscl_tn",
+   "type": "RSCL",
+   "x": 176,
+   "y": 43,
+   "slot": "tn",
+   "geo": {
+    "w": 77,
+    "h": 120,
+    "ins": [
+     25,
+     62,
+     99
+    ],
+    "outs": [
+     19,
+     83
+    ],
+    "invR": 4,
+    "invDx": 0,
+    "deco": [
+     {
+      "t": "line",
+      "x1": 36,
+      "y1": 0,
+      "x2": 36,
+      "y2": 120,
+      "w": 3
+     },
+     {
+      "t": "text",
+      "s": "S",
+      "x": 6,
+      "y": 37,
+      "fs": 21,
+      "italic": false,
+      "sans": true,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "C",
+      "x": 6,
+      "y": 73,
+      "fs": 21,
+      "italic": false,
+      "sans": true,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "R",
+      "x": 6,
+      "y": 109,
+      "fs": 21,
+      "italic": false,
+      "sans": true,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "T",
+      "x": 51,
+      "y": 21,
+      "fs": 21,
+      "italic": false,
+      "sans": true,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "n",
+      "x": 52,
+      "y": 113,
+      "fs": 19,
+      "sans": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rscl_t2",
+   "type": "RSCL",
+   "x": 446,
+   "y": 42,
+   "slot": "t2",
+   "geo": {
+    "w": 78,
+    "h": 120,
+    "ins": [
+     22,
+     60,
+     99
+    ],
+    "outs": [
+     18,
+     82
+    ],
+    "invR": 4,
+    "invDx": 0,
+    "deco": [
+     {
+      "t": "line",
+      "x1": 36,
+      "y1": 0,
+      "x2": 36,
+      "y2": 120,
+      "w": 3
+     },
+     {
+      "t": "text",
+      "s": "S",
+      "x": 6,
+      "y": 37,
+      "fs": 21,
+      "italic": false,
+      "sans": true,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "C",
+      "x": 6,
+      "y": 73,
+      "fs": 21,
+      "italic": false,
+      "sans": true,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "R",
+      "x": 6,
+      "y": 109,
+      "fs": 21,
+      "italic": false,
+      "sans": true,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "T",
+      "x": 51,
+      "y": 21,
+      "fs": 21,
+      "italic": false,
+      "sans": true,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "2",
+      "x": 52,
+      "y": 113,
+      "fs": 19,
+      "sans": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rscl_t1",
+   "type": "RSCL",
+   "x": 704,
+   "y": 41,
+   "slot": "t1",
+   "geo": {
+    "w": 80,
+    "h": 120,
+    "ins": [
+     22,
+     61,
+     99
+    ],
+    "outs": [
+     20,
+     83
+    ],
+    "invR": 4,
+    "invDx": 0,
+    "deco": [
+     {
+      "t": "line",
+      "x1": 38,
+      "y1": 0,
+      "x2": 38,
+      "y2": 120,
+      "w": 3
+     },
+     {
+      "t": "text",
+      "s": "S",
+      "x": 6,
+      "y": 37,
+      "fs": 21,
+      "italic": false,
+      "sans": true,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "C",
+      "x": 6,
+      "y": 73,
+      "fs": 21,
+      "italic": false,
+      "sans": true,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "R",
+      "x": 6,
+      "y": 109,
+      "fs": 21,
+      "italic": false,
+      "sans": true,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "T",
+      "x": 53,
+      "y": 21,
+      "fs": 21,
+      "italic": false,
+      "sans": true,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "1",
+      "x": 54,
+      "y": 113,
+      "fs": 19,
+      "sans": true
+     }
+    ]
+   }
+  }
+ ],
+ "wires": [
+  {
+   "from": "an.out0",
+   "to": "rscl_tn.in0"
+  },
+  {
+   "from": "nan.out0",
+   "to": "rscl_tn.in2"
+  },
+  {
+   "from": "a2.out0",
+   "to": "rscl_t2.in0"
+  },
+  {
+   "from": "na2.out0",
+   "to": "rscl_t2.in2"
+  },
+  {
+   "from": "a1.out0",
+   "to": "rscl_t1.in0"
+  },
+  {
+   "from": "na1.out0",
+   "to": "rscl_t1.in2"
+  },
+  {
+   "from": "C.out0",
+   "to": "rscl_tn.in1"
+  },
+  {
+   "from": "C.out0",
+   "to": "rscl_t2.in1"
+  },
+  {
+   "from": "C.out0",
+   "to": "rscl_t1.in1"
+  },
+  {
+   "from": "rscl_tn.out0",
+   "to": "Qn.in0"
+  },
+  {
+   "from": "rscl_tn.out1",
+   "to": "nQn.in0"
+  },
+  {
+   "from": "rscl_t2.out0",
+   "to": "Q2.in0"
+  },
+  {
+   "from": "rscl_t2.out1",
+   "to": "nQ2.in0"
+  },
+  {
+   "from": "rscl_t1.out0",
+   "to": "Q1.in0"
+  },
+  {
+   "from": "rscl_t1.out1",
+   "to": "nQ1.in0"
+  }
+ ]
+}

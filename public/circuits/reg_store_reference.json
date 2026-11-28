@@ -1,0 +1,919 @@
+{
+ "components": [
+  {
+   "id": "X1",
+   "type": "SWITCH",
+   "x": 50,
+   "y": 163,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -4,
+     -14,
+     24,
+     20
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      21,
+      10
+     ]
+    ]
+   },
+   "label": "X_1"
+  },
+  {
+   "id": "X2",
+   "type": "SWITCH",
+   "x": 50,
+   "y": 266,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -4,
+     -14,
+     24,
+     20
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      20,
+      8
+     ]
+    ]
+   },
+   "label": "X_2"
+  },
+  {
+   "id": "Xn",
+   "type": "SWITCH",
+   "x": 50,
+   "y": 364,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -4,
+     -14,
+     24,
+     20
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      18,
+      8
+     ]
+    ]
+   },
+   "label": "Xn"
+  },
+  {
+   "id": "P",
+   "type": "SWITCH",
+   "x": 92,
+   "y": 508,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -4,
+     -14,
+     22,
+     20
+    ],
+    "v": [
+     16,
+     2
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      8,
+      -20
+     ]
+    ]
+   },
+   "label": "П"
+  },
+  {
+   "id": "C",
+   "type": "SWITCH",
+   "x": 176,
+   "y": 508,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -4,
+     -14,
+     22,
+     20
+    ],
+    "v": [
+     16,
+     2
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      8,
+      -20
+     ]
+    ]
+   }
+  },
+  {
+   "id": "U",
+   "type": "SWITCH",
+   "x": 192,
+   "y": 508,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -4,
+     -14,
+     22,
+     20
+    ],
+    "v": [
+     46,
+     2
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      12,
+      -20
+     ]
+    ]
+   },
+   "label": "Уст\"о\""
+  },
+  {
+   "id": "B",
+   "type": "SWITCH",
+   "x": 299,
+   "y": 508,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -4,
+     -14,
+     22,
+     20
+    ],
+    "v": [
+     16,
+     2
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      5,
+      -20
+     ]
+    ]
+   },
+   "label": "В"
+  },
+  {
+   "id": "Pr",
+   "type": "SWITCH",
+   "x": 355,
+   "y": 508,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -4,
+     -14,
+     22,
+     20
+    ],
+    "v": [
+     24,
+     2
+    ],
+    "normal": true,
+    "ins": [],
+    "outs": [
+     [
+      7,
+      -21
+     ]
+    ]
+   },
+   "label": "Пр"
+  },
+  {
+   "id": "Y1",
+   "type": "LED",
+   "x": 361,
+   "y": 161,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -2,
+     -14,
+     24,
+     20
+    ],
+    "v": [
+     24,
+     -6
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -15,
+      12
+     ]
+    ],
+    "outs": []
+   },
+   "label": "X_1"
+  },
+  {
+   "id": "nY1",
+   "type": "LED",
+   "x": 408,
+   "y": 212,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -2,
+     -14,
+     24,
+     20
+    ],
+    "v": [
+     24,
+     -6
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -3,
+      8
+     ]
+    ],
+    "outs": []
+   },
+   "label": "~X_1"
+  },
+  {
+   "id": "Y2",
+   "type": "LED",
+   "x": 430,
+   "y": 262,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -2,
+     -14,
+     24,
+     20
+    ],
+    "v": [
+     24,
+     -6
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -6,
+      -6
+     ]
+    ],
+    "outs": []
+   },
+   "label": "X_2"
+  },
+  {
+   "id": "nY2",
+   "type": "LED",
+   "x": 413,
+   "y": 321,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -2,
+     -14,
+     24,
+     20
+    ],
+    "v": [
+     24,
+     -6
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -4,
+      -1
+     ]
+    ],
+    "outs": []
+   },
+   "label": "~X_2"
+  },
+  {
+   "id": "Yn",
+   "type": "LED",
+   "x": 434,
+   "y": 362,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -2,
+     -14,
+     24,
+     20
+    ],
+    "v": [
+     24,
+     -6
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -8,
+      -6
+     ]
+    ],
+    "outs": []
+   },
+   "label": "Xn"
+  },
+  {
+   "id": "nYn",
+   "type": "LED",
+   "x": 436,
+   "y": 408,
+   "geo": {
+    "fs": 15,
+    "box": [
+     -2,
+     -14,
+     24,
+     20
+    ],
+    "v": [
+     24,
+     -6
+    ],
+    "normal": true,
+    "ins": [
+     [
+      -9,
+      -8
+     ]
+    ],
+    "outs": []
+   },
+   "label": "~Xn"
+  },
+  {
+   "id": "and_i1",
+   "type": "AND",
+   "x": 128,
+   "y": 168,
+   "slot": "i1",
+   "geo": {
+    "w": 26,
+    "h": 33,
+    "ins": [
+     5,
+     24
+    ],
+    "outs": [
+     5
+    ],
+    "labelDx": 6,
+    "labelDy": 22.5,
+    "fs": 16
+   }
+  },
+  {
+   "id": "and_i2",
+   "type": "AND",
+   "x": 128,
+   "y": 268,
+   "slot": "i2",
+   "geo": {
+    "w": 26,
+    "h": 34,
+    "ins": [
+     6,
+     24
+    ],
+    "outs": [
+     6
+    ],
+    "labelDx": 6,
+    "labelDy": 23.0,
+    "fs": 16
+   }
+  },
+  {
+   "id": "and_i3",
+   "type": "AND",
+   "x": 128,
+   "y": 367,
+   "slot": "i3",
+   "geo": {
+    "w": 27,
+    "h": 34,
+    "ins": [
+     5,
+     24
+    ],
+    "outs": [
+     5
+    ],
+    "labelDx": 6,
+    "labelDy": 23.0,
+    "fs": 16
+   }
+  },
+  {
+   "id": "rscl_t1",
+   "type": "RSCL",
+   "x": 242,
+   "y": 169,
+   "slot": "t1",
+   "geo": {
+    "w": 36,
+    "h": 67,
+    "ins": [
+     4,
+     21,
+     36
+    ],
+    "outs": [
+     5,
+     51
+    ],
+    "invR": 3.5,
+    "invDx": 0,
+    "deco": [
+     {
+      "t": "line",
+      "x1": 12,
+      "y1": 0,
+      "x2": 12,
+      "y2": 67
+     },
+     {
+      "t": "text",
+      "s": "S",
+      "x": 1,
+      "y": 13,
+      "fs": 13,
+      "italic": false,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "C",
+      "x": 1,
+      "y": 28,
+      "fs": 13,
+      "italic": false,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "R",
+      "x": 1,
+      "y": 51,
+      "fs": 13,
+      "italic": false,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "T",
+      "x": 19,
+      "y": 28,
+      "fs": 14,
+      "italic": false,
+      "sans": false,
+      "bold": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "rscl_t2",
+   "type": "RSCL",
+   "x": 242,
+   "y": 269,
+   "slot": "t2",
+   "geo": {
+    "w": 37,
+    "h": 67,
+    "ins": [
+     5,
+     21,
+     36
+    ],
+    "outs": [
+     6,
+     51
+    ],
+    "invR": 3.5,
+    "invDx": 0,
+    "deco": [
+     {
+      "t": "line",
+      "x1": 12,
+      "y1": 0,
+      "x2": 12,
+      "y2": 67
+     },
+     {
+      "t": "text",
+      "s": "S",
+      "x": 1,
+      "y": 13,
+      "fs": 13,
+      "italic": false,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "C",
+      "x": 1,
+      "y": 28,
+      "fs": 13,
+      "italic": false,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "R",
+      "x": 1,
+      "y": 51,
+      "fs": 13,
+      "italic": false,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "T",
+      "x": 19,
+      "y": 28,
+      "fs": 14,
+      "italic": false,
+      "sans": false,
+      "bold": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "rscl_t3",
+   "type": "RSCL",
+   "x": 244,
+   "y": 368,
+   "slot": "t3",
+   "geo": {
+    "w": 35,
+    "h": 68,
+    "ins": [
+     4,
+     22,
+     36
+    ],
+    "outs": [
+     6,
+     51
+    ],
+    "invR": 3.5,
+    "invDx": 0,
+    "deco": [
+     {
+      "t": "line",
+      "x1": 12,
+      "y1": 0,
+      "x2": 12,
+      "y2": 68
+     },
+     {
+      "t": "text",
+      "s": "S",
+      "x": 1,
+      "y": 13,
+      "fs": 13,
+      "italic": false,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "C",
+      "x": 1,
+      "y": 28,
+      "fs": 13,
+      "italic": false,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "R",
+      "x": 1,
+      "y": 51,
+      "fs": 13,
+      "italic": false,
+      "sans": false,
+      "bold": false
+     },
+     {
+      "t": "text",
+      "s": "T",
+      "x": 19,
+      "y": 28,
+      "fs": 14,
+      "italic": false,
+      "sans": false,
+      "bold": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "and_b1",
+   "type": "AND",
+   "x": 312,
+   "y": 170,
+   "slot": "b1",
+   "geo": {
+    "w": 26,
+    "h": 32,
+    "ins": [
+     4,
+     22
+    ],
+    "outs": [
+     3
+    ],
+    "labelDx": 6,
+    "labelDy": 22.0,
+    "fs": 16
+   }
+  },
+  {
+   "id": "and_b2",
+   "type": "AND",
+   "x": 310,
+   "y": 251,
+   "slot": "b2",
+   "geo": {
+    "w": 27,
+    "h": 34,
+    "ins": [
+     5,
+     24
+    ],
+    "outs": [
+     5
+    ],
+    "labelDx": 6,
+    "labelDy": 23.0,
+    "fs": 16
+   }
+  },
+  {
+   "id": "and_b3",
+   "type": "AND",
+   "x": 310,
+   "y": 350,
+   "slot": "b3",
+   "geo": {
+    "w": 27,
+    "h": 34,
+    "ins": [
+     6,
+     24
+    ],
+    "outs": [
+     6
+    ],
+    "labelDx": 6,
+    "labelDy": 23.0,
+    "fs": 16
+   }
+  },
+  {
+   "id": "and_p1",
+   "type": "AND",
+   "x": 367,
+   "y": 214,
+   "slot": "p1",
+   "geo": {
+    "w": 27,
+    "h": 34,
+    "ins": [
+     6,
+     24
+    ],
+    "outs": [
+     6
+    ],
+    "labelDx": 6,
+    "labelDy": 23.0,
+    "fs": 16
+   }
+  },
+  {
+   "id": "and_p2",
+   "type": "AND",
+   "x": 373,
+   "y": 315,
+   "slot": "p2",
+   "geo": {
+    "w": 28,
+    "h": 33,
+    "ins": [
+     5,
+     23
+    ],
+    "outs": [
+     5
+    ],
+    "labelDx": 6,
+    "labelDy": 22.5,
+    "fs": 16
+   }
+  },
+  {
+   "id": "and_p3",
+   "type": "AND",
+   "x": 375,
+   "y": 396,
+   "slot": "p3",
+   "geo": {
+    "w": 28,
+    "h": 33,
+    "ins": [
+     4,
+     23
+    ],
+    "outs": [
+     4
+    ],
+    "labelDx": 6,
+    "labelDy": 22.5,
+    "fs": 16
+   }
+  }
+ ],
+ "wires": [
+  {
+   "from": "X1.out0",
+   "to": "and_i1.in0"
+  },
+  {
+   "from": "X2.out0",
+   "to": "and_i2.in0"
+  },
+  {
+   "from": "Xn.out0",
+   "to": "and_i3.in0"
+  },
+  {
+   "from": "P.out0",
+   "to": "and_i1.in1"
+  },
+  {
+   "from": "P.out0",
+   "to": "and_i2.in1"
+  },
+  {
+   "from": "P.out0",
+   "to": "and_i3.in1"
+  },
+  {
+   "from": "and_i1.out0",
+   "to": "rscl_t1.in0"
+  },
+  {
+   "from": "and_i2.out0",
+   "to": "rscl_t2.in0"
+  },
+  {
+   "from": "and_i3.out0",
+   "to": "rscl_t3.in0"
+  },
+  {
+   "from": "C.out0",
+   "to": "rscl_t1.in1"
+  },
+  {
+   "from": "C.out0",
+   "to": "rscl_t2.in1"
+  },
+  {
+   "from": "C.out0",
+   "to": "rscl_t3.in1"
+  },
+  {
+   "from": "U.out0",
+   "to": "rscl_t1.in2"
+  },
+  {
+   "from": "U.out0",
+   "to": "rscl_t2.in2"
+  },
+  {
+   "from": "U.out0",
+   "to": "rscl_t3.in2"
+  },
+  {
+   "from": "rscl_t1.out0",
+   "to": "and_b1.in0"
+  },
+  {
+   "from": "rscl_t2.out0",
+   "to": "and_b2.in1"
+  },
+  {
+   "from": "rscl_t3.out0",
+   "to": "and_b3.in1"
+  },
+  {
+   "from": "B.out0",
+   "to": "and_b1.in1"
+  },
+  {
+   "from": "B.out0",
+   "to": "and_b2.in0"
+  },
+  {
+   "from": "B.out0",
+   "to": "and_b3.in0"
+  },
+  {
+   "from": "rscl_t1.out1",
+   "to": "and_p1.in0"
+  },
+  {
+   "from": "rscl_t2.out1",
+   "to": "and_p2.in0"
+  },
+  {
+   "from": "rscl_t3.out1",
+   "to": "and_p3.in1"
+  },
+  {
+   "from": "Pr.out0",
+   "to": "and_p1.in1"
+  },
+  {
+   "from": "Pr.out0",
+   "to": "and_p2.in1"
+  },
+  {
+   "from": "Pr.out0",
+   "to": "and_p3.in0"
+  },
+  {
+   "from": "and_b1.out0",
+   "to": "Y1.in0"
+  },
+  {
+   "from": "and_b2.out0",
+   "to": "Y2.in0"
+  },
+  {
+   "from": "and_b3.out0",
+   "to": "Yn.in0"
+  },
+  {
+   "from": "and_p1.out0",
+   "to": "nY1.in0"
+  },
+  {
+   "from": "and_p2.out0",
+   "to": "nY2.in0"
+  },
+  {
+   "from": "and_p3.out0",
+   "to": "nYn.in0"
+  }
+ ]
+}

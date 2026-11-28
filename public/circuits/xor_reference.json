@@ -1,0 +1,23 @@
+{
+  "components": [
+    {"id": "A", "type": "SWITCH", "x": 20, "y": 60},
+    {"id": "B", "type": "SWITCH", "x": 20, "y": 240},
+    {"id": "Y", "type": "LED", "x": 560, "y": 150},
+    {"id": "n1", "type": "NOT", "x": 140, "y": 10},
+    {"id": "n2", "type": "NOT", "x": 140, "y": 300},
+    {"id": "a1", "type": "AND", "x": 300, "y": 60},
+    {"id": "a2", "type": "AND", "x": 300, "y": 220},
+    {"id": "o1", "type": "OR", "x": 440, "y": 140}
+  ],
+  "wires": [
+    {"from": "A.out0", "to": "n1.in0"},
+    {"from": "B.out0", "to": "n2.in0"},
+    {"from": "A.out0", "to": "a1.in0"},
+    {"from": "n2.out0", "to": "a1.in1"},
+    {"from": "n1.out0", "to": "a2.in0"},
+    {"from": "B.out0", "to": "a2.in1"},
+    {"from": "a1.out0", "to": "o1.in0"},
+    {"from": "a2.out0", "to": "o1.in1"},
+    {"from": "o1.out0", "to": "Y.in0"}
+  ]
+}

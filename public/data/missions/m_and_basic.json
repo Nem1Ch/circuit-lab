@@ -1,0 +1,20 @@
+{
+  "id": "m_and_basic",
+  "title": "Световой индикатор (AND)",
+  "zone": "logic",
+  "task": "Сделай так, чтобы индикатор Y горел только когда оба переключателя A и B включены.",
+  "fixed": [
+    {"id": "A", "type": "SWITCH", "x": 20, "y": 60},
+    {"id": "B", "type": "SWITCH", "x": 20, "y": 240},
+    {"id": "Y", "type": "LED", "x": 560, "y": 150}
+  ],
+  "palette": ["AND", "OR", "NOT"],
+  "check": {
+    "type": "truthTable",
+    "inputs": ["A", "B"],
+    "outputs": ["Y"],
+    "expected": {"00": "0", "01": "0", "10": "0", "11": "1"}
+  },
+  "reference": "circuits/and_reference.json",
+  "why": "Почему выход равен 1 только в одной строке таблицы истинности?"
+}
