@@ -58,17 +58,31 @@ export async function showMission(app, id) {
     ${lessonHtml(mission)}
     <div class="workspace">
       <section class="board">
-        <div class="palette">
-          ${mission.palette.map(tp => `<button type="button" class="pal" data-add="${tp}">${esc(names[tp] || tp)}${need[tp] ? `<span class="need">×${need[tp]}</span>` : ''}</button>`).join('')}
-          <button type="button" class="danger" data-act="delete">${t('delete')}</button>
+        <div class="palette" aria-label="${t('paletteAria')}">
+          ${mission.palette.map(tp => `<button type="button" class="pal" data-add="${tp}" title="${esc(t('palTip'))}">${esc(names[tp] || tp)}${need[tp] ? `<span class="need" data-need="${tp}">0/${need[tp]}</span>` : ''}</button>`).join('')}
+        </div>
+        <div class="edit-tools">
+          <button type="button" data-act="undo" title="Ctrl+Z" aria-label="${t('undo')}">↶ <span>${t('undo')}</span></button>
+          <button type="button" data-act="redo" title="Ctrl+Y" aria-label="${t('redo')}">↷ <span>${t('redo')}</span></button>
+          <button type="button" class="danger" data-act="delete" title="Delete">🗑 <span>${t('deleteSel')}</span></button>
+          <button type="button" class="danger ghost" data-act="clear">${t('clearAll')}</button>
           ${clock ? `<button type="button" data-act="tick">${t('tick')}</button>` : ''}
         </div>
         ${layout ? `<div class="gost-tools">
           <label><input type="checkbox" id="opt-overlay" data-act="overlay"> ${t('overlay')}</label>
           <label><input type="checkbox" id="opt-plain" data-act="plain"> ${t('plain')}</label>
           <button type="button" class="ghost" data-act="hint">${t('hintBtn')}</button>
-        </div>
-        <p class="hint-line muted">${t('hintLine')}</p>` : ''}
+        </div>` : ''}
+        <details class="how-to">
+          <summary>${t('howTo')}</summary>
+          <ul>
+            <li>${t(layout ? 'howPlace' : 'howPlacePlain')}</li>
+            <li>${t('howWire')}</li>
+            <li>${t('howDelete')}</li>
+            <li>${t('howUndo')}</li>
+            <li>${t('howSwitch')}</li>
+          </ul>
+        </details>
         <div class="${layout ? 'sheet' : ''}">
         <svg class="${canvasCls}" viewBox="${viewBox}" role="img" aria-label="${t('fieldAria')}"></svg>
         ${layout?.caption ? `<div class="sheet-caption">${esc(layout.caption)}</div>` : ''}
@@ -102,7 +116,22 @@ export async function showMission(app, id) {
   let attempts = 0;
   let guide = null;
 
-  const editor = createEditor($('.canvas'), circuit, { onChange: update, layout });
+  // Кнопки «Отменить / Вернуть / Удалить / Очистить» и счётчики «1/2» на палитре
+  let editor = null;
+  function refreshTools() {
+    if (!editor) return;
+    $('[data-act="undo"]').disabled = !editor.canUndo();
+    $('[data-act="redo"]').disabled = !editor.canRedo();
+    $('[data-act="delete"]').disabled = !editor.hasSelection();
+    $('[data-act="clear"]').disabled = !editor.canClear();
+    app.querySelectorAll('[data-need]').forEach(sp => {
+      const tp = sp.dataset.need;
+      const placed = circuit.components.filter(c => c.type === tp && c.slot).length;
+      sp.textContent = `${placed}/${need[tp]}`;
+      sp.closest('.pal').classList.toggle('full', placed >= need[tp]);
+    });
+  }
+  editor = createEditor($('.canvas'), circuit, { onChange: update, onState: refreshTools, layout, pinOrders: mission.palettePins || {} });
 
   if (layout) {
     $('[data-act="overlay"]').addEventListener('change', (e) => { layout.showOverlay = e.target.checked; editor.render(); });
@@ -147,15 +176,45 @@ export async function showMission(app, id) {
   }
   update();
 
-  app.querySelectorAll('[data-add]').forEach(b =>
+  // Палитра: нажми — элемент встанет на своё место; или перетащи его мышью на поле
+  app.querySelectorAll('[data-add]').forEach(b => {
+    let drag = null;
+    b.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x0: e.clientX, y0: e.clientY, ghost: null };
+      b.setPointerCapture(e.pointerId);
+    });
+    b.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      if (!drag.ghost && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) {
+        drag.ghost = document.createElement('div');
+        drag.ghost.className = 'pal-ghost';
+        drag.ghost.textContent = names[b.dataset.add] || b.dataset.add;
+        document.body.append(drag.ghost);
+      }
+      if (drag.ghost) drag.ghost.style.transform = `translate(${e.clientX + 8}px, ${e.clientY + 8}px)`;
+    });
+    const stop = (e, drop) => {
+      if (!drag) return;
+      const d = drag; drag = null;
+      if (!d.ghost) return; // это было обычное нажатие — сработает click
+      d.ghost.remove();
+      b.dataset.dragged = '1';
+      if (drop) editor.dropComponent(b.dataset.add, e.clientX, e.clientY);
+    };
+    b.addEventListener('pointerup', (e) => stop(e, true));
+    b.addEventListener('pointercancel', (e) => stop(e, false));
     b.addEventListener('click', () => {
-      const comp = editor.addComponent(b.dataset.add);
-      // Расположение выводов как на слайде этой миссии (например, у D-триггера C сверху)
-      const order = mission.palettePins?.[b.dataset.add];
-      if (order) { comp.pinOrder = order; editor.render(); }
-    }));
+      if (b.dataset.dragged) { delete b.dataset.dragged; return; }
+      editor.addComponent(b.dataset.add);
+    });
+  });
   $('[data-act="delete"]').addEventListener('click', () => editor.deleteSelected());
-  document.onkeydown = (e) => { if (e.key === 'Delete') editor.deleteSelected(); };
+  $('[data-act="undo"]').addEventListener('click', () => editor.undo());
+  $('[data-act="redo"]').addEventListener('click', () => editor.redo());
+  $('[data-act="clear"]').addEventListener('click', () => {
+    if (editor.clearAll()) msg('', t('clearedMsg'));
+  });
 
   if (clock) {
     $('[data-act="tick"]').addEventListener('click', () => {
@@ -255,6 +314,7 @@ export async function showMission(app, id) {
     $('[data-act="solo"]').hidden = true;
     $('.after').hidden = true;
     msg('', t('soloMsg'));
+    editor.resetHistory();
     update();
   });
 }

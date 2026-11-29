@@ -130,7 +130,7 @@ button:disabled { opacity: .6; cursor: default; }
 .why { background: var(--soft); border-radius: 12px; padding: 10px 14px; }
 
 /* Обычное поле (миссии без скрина) */
-.canvas { width: 100%; background: var(--soft-2); border: 1px solid var(--line); border-radius: 12px; touch-action: none;
+.canvas { width: 100%; background: var(--soft-2); border: 1px solid var(--line); border-radius: 12px; touch-action: pinch-zoom;
   background-image: radial-gradient(#d8e0ec 1px, transparent 1px); background-size: 20px 20px; }
 .comp rect { fill: #fff; stroke: #475569; stroke-width: 1.5; }
 .comp.selected rect { stroke: var(--accent); stroke-width: 3; }
@@ -200,8 +200,8 @@ button:disabled { opacity: .6; cursor: default; }
   .vg-tools button { min-height: 34px; padding: 4px 10px; }
   .board { padding: 10px; }
   .sheet { padding: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .sheet .canvas.gost { min-width: 680px; max-height: none; }
-  .sheet-caption { min-width: 680px; }
+  /* схема целиком влезает в ширину экрана; при нужде её можно увеличить двумя пальцами */
+  .sheet .canvas.gost { max-height: none; }
 }
 
 /* ===== Листы «как на скрине» ===== */
@@ -523,3 +523,36 @@ button.big { min-height: 48px; padding: 10px 24px; font-size: 1.02rem; }
 .lead-xp { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lead-sep { margin: 14px 0 6px; }
 @media (max-width: 480px) { .lead-row { grid-template-columns: 32px 1fr auto; gap: 8px; } .lead-m { display: none; } }
+
+/* ===== Удобная сборка: палитра, инструменты, провода, корзина ===== */
+.edit-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.edit-tools button { min-height: 38px; padding: 4px 12px; }
+.edit-tools button:disabled { opacity: .45; }
+.palette .pal { cursor: grab; touch-action: manipulation; }
+.palette .pal.full { opacity: .7; }
+.palette .pal.full .need { background: #dcfce7; color: #166534; }
+.pal-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; padding: 6px 12px; border-radius: 10px;
+  background: var(--accent); color: #fff; font-weight: 600; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+.how-to { margin: 0 0 10px; font-size: .9rem; color: var(--muted); }
+.how-to summary { cursor: pointer; padding: 4px 0; font-weight: 600; color: var(--accent-2); }
+.how-to ul { margin: 4px 0 6px; padding-left: 20px; }
+.how-to li { margin: 3px 0; }
+.canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.canvas .wire { pointer-events: none; }
+.wire-hit { fill: none; stroke: transparent; stroke-width: 16px; vector-effect: non-scaling-stroke; cursor: pointer; pointer-events: stroke; }
+.wire-hit:hover + .wire { stroke: var(--accent); }
+.wire.sel, .gost .wire.sel { stroke: #e53935; stroke-dasharray: none; }
+.pin-hit:hover { fill: rgba(47, 128, 237, .18); }
+.gost .slot { cursor: pointer; }
+.gost .slot:hover { fill: rgba(47, 128, 237, .12); stroke: #2f80ed; }
+.gost .slot-label { pointer-events: none; }
+.live { pointer-events: none; }
+.live .live-ring { fill: rgba(47, 128, 237, .2); stroke: #2f80ed; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.live .live-ring.ok { fill: rgba(34, 197, 94, .25); stroke: #16a34a; }
+.live .live-wire { stroke: #2f80ed; fill: none; }
+.live .live-wire.ok { stroke: #16a34a; }
+.live .trash { pointer-events: auto; cursor: pointer; }
+.live .trash circle { fill: #e53935; stroke: #fff; stroke-width: 2; }
+.live .trash path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.live .trash:hover circle { fill: #c62828; }
+@media (max-width: 760px) { .edit-tools button span { display: none; } .edit-tools [data-act="delete"] span { display: inline; } }

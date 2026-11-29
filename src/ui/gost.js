@@ -86,7 +86,7 @@ function drawDeco(parent, list, ox = 0, oy = 0) {
   }
 }
 
-// ctx: { svg, circuit, layout, pins, sources, selected, pendingFrom, readOnly, hint }
+// ctx: { svg, circuit, layout, pins, sources, selected, selectedWire, pendingFrom, readOnly, hint }
 export function renderGost(ctx) {
   const { svg, circuit, layout, pins, sources, selected, pendingFrom, readOnly } = ctx;
   svg.replaceChildren();
@@ -105,7 +105,8 @@ export function renderGost(ctx) {
   if (layout.showSlots !== false) {
     for (const s of layout.slots) {
       if (circuit.components.some(c => c.slot === s.id)) continue;
-      el('rect', { x: s.x, y: s.y, width: s.geo.w, height: s.geo.h, class: 'slot' }, svg);
+      // пустое место можно нажать — туда сразу встанет нужный элемент
+      el('rect', { x: s.x, y: s.y, width: s.geo.w, height: s.geo.h, class: 'slot', 'data-slot': readOnly ? undefined : s.id }, svg);
       // подпись пустого места: буквы выводов столбиком, если место узкое и высокое
       const text = s.hint || GATES[s.type].label;
       const words = text.split(' ');
@@ -141,7 +142,9 @@ export function renderGost(ctx) {
     const d = r ? pathOf(r.points)
       : `M${a.x},${a.y} H${Math.round((a.x + b.x) / 2)} V${b.y} H${b.x}`;
     const on = pins[w.from] === 1 && !plain;
-    el('path', { d, class: 'wire' + (on ? ' on' : '') + (r ? '' : ' offroute') + (r?.fix ? ' fix' : ''), 'data-wire': readOnly ? undefined : i }, svg);
+    // широкая невидимая линия под проводом — по тонкому проводу легко попасть мышью и пальцем
+    if (!readOnly) el('path', { d, class: 'wire-hit', 'data-wire': i }, svg);
+    el('path', { d, class: 'wire' + (on ? ' on' : '') + (r ? '' : ' offroute') + (r?.fix ? ' fix' : '') + (ctx.selectedWire === i ? ' sel' : '') }, svg);
     if (r?.dots) r.dots.forEach(([x, y]) => el('circle', { cx: x, cy: y, r: layout.dotR || 3, class: 'dot' + (on ? ' on' : '') }, svg));
   });
 
