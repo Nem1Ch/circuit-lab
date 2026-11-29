@@ -1,6 +1,6 @@
 import './style.css';
 import { showMap } from './screens/map.js';
-import { showMission } from './screens/mission.js';
+import { showMission, missionGuestPreview } from './screens/mission.js';
 import { showOral } from './screens/oral.js';
 import { showProgress } from './screens/progress.js';
 import { showPreview } from './screens/preview.js';
@@ -75,8 +75,12 @@ async function route() {
   // Экран рисуется в отдельный контейнер и показывается, только если игрок
   // не успел за это время перейти на другой экран (иначе старый экран «перебьёт» новый).
   const view = document.createElement('div');
+  // Миссии и экзамен — только после входа (теория, карточки, тренажёр и видео открыты всем).
+  // Форма входа встаёт на место закрытого экрана, так что после входа игрок остаётся там же.
+  const gated = accountsOn && !currentUser() && (screen === 'mission' || screen === 'exam');
   try {
-    if (screen === 'mission') await showMission(view, id);
+    if (gated) await showAccount(view, { gate: screen, onDone: route, ...(screen === 'mission' ? await missionGuestPreview(id) : {}) });
+    else if (screen === 'mission') await showMission(view, id);
     else if (screen === 'oral') await showOral(view, id);
     else if (screen === 'theory') await showTheory(view, id);
     else if (screen === 'exam') await showExam(view);

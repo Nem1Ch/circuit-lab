@@ -36,6 +36,21 @@ const PALETTE_TYPES = ['AND', 'AND3', 'AND4', 'OR', 'OR3', 'OR4', 'NAND', 'NAND3
 // Имя сигнала для диаграммы: «~X_1» → «X̄1»
 const sigName = (c) => (c.label || c.id).replace(/~(\S)/g, '$1\u0305').replace(/_/g, '');
 
+// Гость открыл миссию: без конструктора, но теория и видео урока остаются открытыми
+export async function missionGuestPreview(id) {
+  const mission = await loadData(`data/missions/${id}.json`);
+  const v = mission.video;
+  const html = `
+    <div class="task"><span class="task-label">${t('taskLabel')}</span>${esc(mission.task)}</div>
+    ${lessonHtml(mission)}
+    ${v ? `<section class="guest-video">
+      <h2>🎬 ${t('videoGuide')} <span class="muted small">${t('videoRu')}</span></h2>
+      <video preload="metadata" controls playsinline src="${asset(v.src)}">
+        ${v.subtitles ? `<track kind="subtitles" srclang="ru" label="Русский" src="${asset(v.subtitles)}"${v.subtitlesOn !== false ? ' default' : ''}>` : ''}
+      </video></section>` : ''}`;
+  return { title: mission.title, html };
+}
+
 export async function showMission(app, id) {
   const mission = await loadData(`data/missions/${id}.json`);
   const clock = mission.fixed.find(c => c.type === 'CLOCK');
