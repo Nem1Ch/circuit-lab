@@ -1,6 +1,7 @@
 import { loadData, esc } from '../util.js';
 import { loadProgress, exportProgress, importProgress } from '../storage.js';
-import { t } from '../i18n.js';
+import { t, lang } from '../i18n.js';
+import { mmss } from '../exam.js';
 
 export async function showProgress(app) {
   const [questions, progress] = await Promise.all([loadData('data/questions.json'), loadProgress()]);
@@ -9,6 +10,9 @@ export async function showProgress(app) {
     return p && p.lastScore < p.max;
   });
 
+  const exams = progress.exams || [];
+  const dateLocale = lang === 'kk' ? 'kk-KZ' : 'ru-RU';
+
   app.innerHTML = `
     <header class="bar"><a class="back" href="#/">${t('back')}</a><h1>${t('progressTitle')}</h1></header>
     <div class="stats">
@@ -16,6 +20,12 @@ export async function showProgress(app) {
       <div class="stat"><b>${Object.keys(progress.missions).length}</b><span>${t('statMissions')}</span></div>
       <div class="stat"><b>${Object.keys(progress.questions).length}</b><span>${t('statQuestions')} ${t('ofN', { n: questions.length })}</span></div>
     </div>
+    <section class="card">
+      <h2>${t('examHistory')}</h2>
+      ${exams.length ? `<ul class="exam-history">${exams.slice().reverse().map(e => `<li><b>${e.score}/${e.total}</b>
+        <span class="muted">${new Date(e.date).toLocaleString(dateLocale, { dateStyle: 'medium', timeStyle: 'short' })} · ${mmss(e.seconds)}</span></li>`).join('')}</ul>`
+        : `<p class="muted">${t('examNone')} <a href="#/exam">${t('examStart')}</a></p>`}
+    </section>
     <section class="card">
       <h2>${t('weakTopics')}</h2>
       ${weak.length ? `<ul>${weak.map(q => `<li>${q.number}. ${esc(q.question)}</li>`).join('')}</ul>` : `<p class="muted">${t('none')}</p>`}

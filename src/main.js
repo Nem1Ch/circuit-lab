@@ -4,12 +4,20 @@ import { showMission } from './screens/mission.js';
 import { showOral } from './screens/oral.js';
 import { showProgress } from './screens/progress.js';
 import { showPreview } from './screens/preview.js';
+import { showTheory } from './screens/theory.js';
+import { showExam } from './screens/exam.js';
+import { showCards } from './screens/cards.js';
+import { currentTheme, applyTheme, toggleTheme } from './theme.js';
 import { esc, asset } from './util.js';
 import { t, lang, setLang } from './i18n.js';
 
 const app = document.getElementById('app');
 const top = document.getElementById('topbar');
 setLang(lang);
+applyTheme(currentTheme());
+
+const SUN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>';
 
 // Верхняя панель: логотип, разделы и переключатель языка RU / KZ
 function renderTop() {
@@ -20,14 +28,20 @@ function renderTop() {
       <a class="brand" href="#/"><img src="${asset('icons/logo.svg')}" alt="" width="34" height="34"><span>CIRCUIT <b>LAB</b></span></a>
       <nav class="topnav">
         <a href="#/"${cur('')}>${t('navMap')}</a>
+        <a href="#/theory"${cur('theory')}>${t('navTheory')}</a>
+        <a href="#/cards"${cur('cards')}>${t('navCards')}</a>
+        <a href="#/exam"${cur('exam')}>${t('navExam')}</a>
         <a href="#/oral"${cur('oral')}>${t('navOral')}</a>
         <a href="#/progress"${cur('progress')}>${t('navProgress')}</a>
       </nav>
+      <button type="button" class="theme-btn" data-act="theme" aria-pressed="${currentTheme() === 'dark'}"
+        aria-label="${t('themeToggle')}" title="${t(currentTheme() === 'dark' ? 'themeLight' : 'themeDark')}">${currentTheme() === 'dark' ? SUN : MOON}</button>
       <div class="lang" role="group" aria-label="${t('langLabel')}">
         <button type="button" data-lang="ru" aria-pressed="${lang === 'ru'}">RU</button>
         <button type="button" data-lang="kk" aria-pressed="${lang === 'kk'}">KZ</button>
       </div>
     </div>`;
+  top.querySelector('[data-act="theme"]').addEventListener('click', () => { toggleTheme(); renderTop(); });
   top.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.lang === lang) return;
     setLang(b.dataset.lang);
@@ -48,7 +62,10 @@ async function route() {
   const view = document.createElement('div');
   try {
     if (screen === 'mission') await showMission(view, id);
-    else if (screen === 'oral') await showOral(view);
+    else if (screen === 'oral') await showOral(view, id);
+    else if (screen === 'theory') await showTheory(view, id);
+    else if (screen === 'exam') await showExam(view);
+    else if (screen === 'cards') await showCards(view);
     else if (screen === 'progress') await showProgress(view);
     else if (screen === 'preview') await showPreview(view, id.split('?')[0]);
     else await showMap(view);
