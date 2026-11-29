@@ -23,6 +23,7 @@ export async function showMap(app) {
         <a class="btn primary" href="#/mission/${next.id}">${t('heroStart')} <span aria-hidden="true">→</span></a>
         <a class="btn" href="#/oral">🎓 ${t('heroOral')}</a>
         <a class="btn soft" href="#/progress">⚡ ${t('xp', { xp: progress.xp })}</a>
+        ${accountsOn ? `<a class="btn" href="#/leaders">🏆 ${t('navLeaders')}</a>` : ''}
       </div>
       <div class="total"><div class="total-bar"><i style="width:${pct}%"></i></div>
         <span class="muted">${t('built', { done, all: all.length })}</span></div>

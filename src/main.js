@@ -8,6 +8,7 @@ import { showTheory } from './screens/theory.js';
 import { showExam } from './screens/exam.js';
 import { showCards } from './screens/cards.js';
 import { showAccount } from './screens/account.js';
+import { showLeaders } from './screens/leaders.js';
 import { accountsOn, currentUser, getSyncState, syncOnStart } from './account.js';
 import { currentTheme, applyTheme, toggleTheme } from './theme.js';
 import { esc, asset } from './util.js';
@@ -36,6 +37,7 @@ function renderTop() {
         <a href="#/exam"${cur('exam')}>${t('navExam')}</a>
         <a href="#/oral"${cur('oral')}>${t('navOral')}</a>
         <a href="#/progress"${cur('progress')}>${t('navProgress')}</a>
+        ${accountsOn ? `<a href="#/leaders"${cur('leaders')}>${t('navLeaders')}</a>` : ''}
       </nav>
       ${accountsOn ? accountBtn(cur('account')) : ''}
       <button type="button" class="theme-btn" data-act="theme" aria-pressed="${currentTheme() === 'dark'}"
@@ -80,6 +82,7 @@ async function route() {
     else if (screen === 'exam') await showExam(view);
     else if (screen === 'cards') await showCards(view);
     else if (screen === 'account') await showAccount(view);
+    else if (screen === 'leaders') await showLeaders(view);
     else if (screen === 'progress') await showProgress(view);
     else if (screen === 'preview') await showPreview(view, id.split('?')[0]);
     else await showMap(view);

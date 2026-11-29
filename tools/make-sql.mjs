@@ -161,10 +161,36 @@ returns jsonb language sql security definer set search_path = public as $$
   select jsonb_build_object('players', (select count(*) from cl_players));
 $$;
 
+-- Таблица лидеров: топ-50 по XP и место игрока (если передан токен)
+create or replace function public.cl_leaderboard(p_token text default null)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  me_id bigint;
+  result jsonb;
+begin
+  if p_token is not null then select player_id into me_id from cl_sessions where token = p_token; end if;
+  with ranked as (
+    select id, nick,
+      coalesce((progress->>'xp')::numeric, 0)::bigint as xp,
+      (select count(*) from jsonb_each(coalesce(progress->'missions', '{}'::jsonb)) m where coalesce((m.value->>'stars')::int, 0) > 0) as missions,
+      rank() over (order by coalesce((progress->>'xp')::numeric, 0) desc) as place,
+      row_number() over (order by coalesce((progress->>'xp')::numeric, 0) desc, created_at) as rn
+    from cl_players
+    where jsonb_typeof(progress->'xp') = 'number'
+  )
+  select jsonb_build_object(
+    'top', coalesce((select jsonb_agg(jsonb_build_object('nick', nick, 'xp', xp, 'missions', missions, 'place', place, 'me', coalesce(id = me_id, false)) order by rn)
+                     from ranked where rn <= 50 and xp > 0), '[]'::jsonb),
+    'me', (select jsonb_build_object('nick', nick, 'xp', xp, 'missions', missions, 'place', place) from ranked where id = me_id),
+    'players', (select count(*) from cl_players))
+  into result;
+  return result;
+end $$;
+
 -- Сайту (ключ anon / publishable) разрешены только эти функции
 revoke execute on all functions in schema public from public, anon, authenticated;
 grant execute on function public.cl_register(text, text, jsonb), public.cl_login(text, text), public.cl_load(text),
-  public.cl_save(text, jsonb), public.cl_logout(text), public.cl_stats() to anon, authenticated;
+  public.cl_save(text, jsonb), public.cl_logout(text), public.cl_stats(), public.cl_leaderboard(text) to anon, authenticated;
 `;
 
 writeFileSync(new URL('../supabase/setup.sql', import.meta.url), sql);
