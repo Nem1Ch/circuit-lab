@@ -2,12 +2,13 @@ import { t } from '../i18n.js';
 import { esc } from '../util.js';
 import { loadProgress } from '../storage.js';
 import { currentUser, register, login, logout, playersCount, getSyncState, AccountError } from '../account.js';
-import { checkNick, NICK_MAX, PASS_MAX } from '../nick.js';
+import { checkNick, NICK_MAX, PASS_MAX, MAX_PLAYERS } from '../nick.js';
 
 const errText = (err) => {
   if (!(err instanceof AccountError)) return t('err.SERVER');
   if (err.code === 'NICK') return t(`nick.${err.reason}`);
   if (err.code === 'LOCKED') return t('err.LOCKED', { m: err.minutes || 10 });
+  if (err.code === 'FULL') return t('err.FULL', { max: err.max || MAX_PLAYERS });
   const key = `err.${err.code}`;
   return t(key) === key ? t('err.SERVER') : t(key);
 };
@@ -25,9 +26,12 @@ export async function showAccount(app, { flash, gate, onDone, title, html: extra
     <p class="muted small players-count" hidden></p>
     ${extra}`;
 
-  playersCount().then(n => {
+  playersCount().then(({ players, max }) => {
     const el = app.querySelector('.players-count');
-    if (el) { el.textContent = t('playersCount', { n }); el.hidden = false; }
+    if (el) { el.textContent = t('playersOf', { n: players, max }); el.hidden = false; }
+    // мест нет — предупреждаем сразу на вкладке регистрации, до того как человек всё заполнит
+    const full = app.querySelector('.acc-full');
+    if (full && players >= max) { full.textContent = t('err.FULL', { max }); full.hidden = false; }
   }).catch(() => {});
 
   if (user) {
@@ -92,6 +96,7 @@ function form() {
         <button type="button" role="tab" data-tab="login" aria-selected="${!reg}">${t('tabLogin')}</button>
         <button type="button" role="tab" data-tab="register" aria-selected="${reg}">${t('tabRegister')}</button>
       </div>
+      ${reg ? '<p class="msg error acc-full" role="alert" hidden></p>' : ''}
       <form novalidate>
         <label class="field"><span>${t('nickLabel')}</span>
           <input name="nick" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="${NICK_MAX + 10}" required></label>

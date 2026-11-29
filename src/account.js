@@ -1,7 +1,7 @@
 import { ACCOUNTS_URL, ACCOUNTS_KEY } from './config.js';
 import { loadProgress, saveProgress, onProgressSaved, emptyProgress } from './storage.js';
 import { mergeProgress, isEmptyProgress } from './merge.js';
-import { checkNick, checkPass, tidyNick } from './nick.js';
+import { checkNick, checkPass, tidyNick, MAX_PLAYERS } from './nick.js';
 
 // Вход по нику + паролю. Гость играет как раньше (прогресс в браузере);
 // после входа каждый сохранённый шаг через пару секунд уходит в облако.
@@ -94,8 +94,10 @@ export async function logout() {
   await saveProgress(emptyProgress(), { silent: true });
 }
 
+// { players, max } — сколько аккаунтов уже есть и сколько можно всего
 export async function playersCount() {
-  return (await rpc('cl_stats')).players;
+  const r = await rpc('cl_stats');
+  return { players: r.players, max: r.max || MAX_PLAYERS };
 }
 
 async function push(progress, opts) {

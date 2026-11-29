@@ -1,6 +1,7 @@
 import { t } from '../i18n.js';
 import { esc } from '../util.js';
 import { leaderboard, currentUser } from '../account.js';
+import { MAX_PLAYERS } from '../nick.js';
 
 const MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
 
@@ -29,5 +30,5 @@ export async function showLeaders(app) {
     ${data.top.length ? `<ol class="lead-list card">${data.top.map(row).join('')}</ol>` : `<p class="card muted">${t('leadersEmpty')}</p>`}
     ${data.me && !inTop ? `<p class="muted small lead-sep">${t('leadersYourPlace')}</p><ol class="lead-list card">${row({ ...data.me, me: true })}</ol>` : ''}
     ${!currentUser() ? `<div class="notice guest-notice"><span class="notice-ico" aria-hidden="true">🏆</span><div>${t('leadersJoin')}</div></div>` : ''}
-    <p class="muted small">${t('playersCount', { n: data.players })}</p>`;
+    <p class="muted small">${t('playersOf', { n: data.players, max: data.max || MAX_PLAYERS })}</p>`;
 }
