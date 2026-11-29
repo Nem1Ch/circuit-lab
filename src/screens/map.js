@@ -13,6 +13,8 @@ export async function showMap(app) {
   const done = all.filter(m => starsOf(m.id) > 0).length;
   const next = all.find(m => starsOf(m.id) === 0) || all[0];
   const pct = Math.round((done / all.length) * 100);
+  const locked = accountsOn && !currentUser();
+  const LOCK = locked ? `<span class="lock" title="${t('gateLock')}" aria-label="${t('gateLock')}">🔒</span>` : '';
 
   app.innerHTML = `
     <section class="hero">
@@ -33,7 +35,7 @@ export async function showMap(app) {
     <div class="features">
       <a class="feature" href="#/theory"><span class="f-ico" aria-hidden="true">📖</span><b>${t('navTheory')}</b><span class="muted">${t('featTheory')}</span></a>
       <a class="feature" href="#/cards"><span class="f-ico" aria-hidden="true">🗂</span><b>${t('navCards')}</b><span class="muted">${t('featCards')}</span></a>
-      <a class="feature" href="#/exam"><span class="f-ico" aria-hidden="true">📝</span><b>${t('navExam')}</b><span class="muted">${t('featExam')}</span></a>
+      <a class="feature" href="#/exam"><span class="f-ico" aria-hidden="true">📝</span><b>${t('navExam')} ${LOCK}</b><span class="muted">${t('featExam')}</span></a>
     </div>
     <div class="zones">
       ${zones.map(z => {
@@ -49,7 +51,7 @@ export async function showMap(app) {
             ${z.missions.map((m, i) => {
               const s = starsOf(m.id);
               return `<li><a class="mission-row${s ? ' done' : ''}" href="#/mission/${m.id}">
-                <span class="num">${i + 1}</span><span class="t">${esc(m.title)}</span>
+                <span class="num">${i + 1}</span><span class="t">${esc(m.title)} ${LOCK}</span>
                 <span class="stars" aria-label="${t('starsAria', { n: s })}">${'★'.repeat(s)}<span class="off">${'★'.repeat(3 - s)}</span></span></a></li>`;
             }).join('')}
           </ol>

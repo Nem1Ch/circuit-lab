@@ -14,12 +14,16 @@ const errText = (err) => {
 
 let tab = 'login';
 
-export async function showAccount(app, { flash } = {}) {
+// gate: 'mission' | 'exam' — гость открыл закрытый раздел; форма показывается прямо на его месте,
+// а после входа onDone() перерисовывает этот же раздел (миссию или экзамен).
+export async function showAccount(app, { flash, gate, onDone, title, html: extra = '' } = {}) {
   const user = currentUser();
   app.innerHTML = `
-    <header class="bar"><a class="back" href="#/">${t('back')}</a><h1>${t('accTitle')}</h1></header>
+    <header class="bar"><a class="back" href="#/">${t('back')}</a><h1>${esc(title || (gate ? t(`gate.${gate}`) : t('accTitle')))}</h1></header>
+    ${gate && !user ? `<div class="notice gate-notice"><span class="notice-ico" aria-hidden="true">🔒</span><div><b>${t('gateTitle')}</b> ${t('gateText')}</div></div>` : ''}
     <div class="account">${user ? await signedIn(user) : form()}</div>
-    <p class="muted small players-count" hidden></p>`;
+    <p class="muted small players-count" hidden></p>
+    ${extra}`;
 
   playersCount().then(n => {
     const el = app.querySelector('.players-count');
@@ -41,7 +45,7 @@ export async function showAccount(app, { flash } = {}) {
     return;
   }
 
-  app.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; showAccount(app); }));
+  app.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; showAccount(app, { gate, onDone, title, html: extra }); }));
   const f = app.querySelector('form');
   const nick = f.elements.nick;
   const hint = app.querySelector('.nick-hint');
@@ -69,6 +73,7 @@ export async function showAccount(app, { flash } = {}) {
       const res = tab === 'register'
         ? await register(nick.value, f.elements.pass.value)
         : await login(nick.value, f.elements.pass.value);
+      if (onDone) { onDone(); return; }
       showAccount(app, { flash: res.moved ? t('movedMsg') : t('welcomeNick', { nick: res.nick }) });
     } catch (err) {
       btn.disabled = false;
