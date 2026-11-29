@@ -511,3 +511,15 @@ button.big { min-height: 48px; padding: 10px 24px; font-size: 1.02rem; }
   .acc-name { display: none; }
   .sync-dot { position: absolute; top: 4px; right: 4px; }
 }
+
+/* ===== Таблица лидеров ===== */
+.leaders { max-width: 640px; }
+.lead-list { list-style: none; margin: 0 0 12px; padding: 6px; }
+.lead-row { display: grid; grid-template-columns: 40px 1fr auto auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; }
+.lead-row + .lead-row { border-top: 1px solid var(--line); }
+.lead-row.me { background: var(--soft); border-top-color: transparent; }
+.lead-row .place { text-align: center; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.lead-nick { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.lead-xp { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lead-sep { margin: 14px 0 6px; }
+@media (max-width: 480px) { .lead-row { grid-template-columns: 32px 1fr auto; gap: 8px; } .lead-m { display: none; } }

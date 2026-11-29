@@ -152,3 +152,9 @@ if (typeof window !== 'undefined') {
     if (document.visibilityState === 'hidden' && ls.get(DIRTY)) { clearTimeout(timer); flush({ keepalive: true }); }
   });
 }
+
+// Таблица лидеров: топ-50 по XP + своё место, если вошёл
+export async function leaderboard() {
+  if (currentUser()) await flush().catch(() => {});
+  return rpc('cl_leaderboard', { p_token: currentUser()?.token ?? null });
+}
