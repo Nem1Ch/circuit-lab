@@ -27,6 +27,11 @@ export async function showMap(app) {
         <span class="muted">${t('built', { done, all: all.length })}</span></div>
     </section>
     <div class="notice video-notice"><span class="notice-ico" aria-hidden="true">🎬</span><div><b>${t('videoNoticeTitle')}</b> ${t('videoNoticeText')} <span class="muted">${t('videoRu')}</span></div></div>
+    <div class="features">
+      <a class="feature" href="#/theory"><span class="f-ico" aria-hidden="true">📖</span><b>${t('navTheory')}</b><span class="muted">${t('featTheory')}</span></a>
+      <a class="feature" href="#/cards"><span class="f-ico" aria-hidden="true">🗂</span><b>${t('navCards')}</b><span class="muted">${t('featCards')}</span></a>
+      <a class="feature" href="#/exam"><span class="f-ico" aria-hidden="true">📝</span><b>${t('navExam')}</b><span class="muted">${t('featExam')}</span></a>
+    </div>
     <div class="zones">
       ${zones.map(z => {
         const zd = z.missions.filter(m => starsOf(m.id) > 0).length;

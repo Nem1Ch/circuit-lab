@@ -18,9 +18,10 @@ function pickQuestion(questions, progress) {
   return questions[questions.length - 1];
 }
 
-export async function showOral(app) {
+// #/oral — случайный вопрос, #/oral/q13 — конкретный (ссылки из теории и экзамена)
+export async function showOral(app, id) {
   const [questions, progress] = await Promise.all([loadData('data/questions.json'), loadProgress()]);
-  const q = pickQuestion(questions, progress);
+  const q = questions.find(x => x.id === id) || pickQuestion(questions, progress);
 
   app.innerHTML = `
     <header class="bar"><a class="back" href="#/">${t('back')}</a><h1>${t('oralTitle')}</h1></header>
@@ -47,6 +48,7 @@ export async function showOral(app) {
   app.querySelector('[data-act="save"]').addEventListener('click', async () => {
     const score = app.querySelectorAll('.point input:checked').length;
     await markQuestion(q.id, score, q.requiredPoints.length);
-    showOral(app);
+    if (id) location.hash = '#/oral';
+    else { showOral(app); window.scrollTo(0, 0); }
   });
 }

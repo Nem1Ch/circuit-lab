@@ -3,7 +3,7 @@ import { get, set } from 'idb-keyval';
 
 // Весь прогресс — один объект в IndexedDB браузера
 const KEY = 'circuitlab-progress-v1';
-const empty = () => ({ xp: 0, missions: {}, questions: {} });
+const empty = () => ({ xp: 0, missions: {}, questions: {}, exams: [] });
 
 export async function loadProgress() {
   return (await get(KEY)) || empty();
@@ -37,6 +37,14 @@ export async function markQuestion(id, score, max) {
   q.max = max;
   p.questions[id] = q;
   p.xp += score * 5;
+  await saveProgress(p);
+}
+
+// Пробный экзамен: храним последние 20 попыток; за каждый верный ответ +10 XP
+export async function saveExam(result) {
+  const p = await loadProgress();
+  p.exams = [...(p.exams || []), result].slice(-20);
+  p.xp += result.score * 10;
   await saveProgress(p);
 }
 
