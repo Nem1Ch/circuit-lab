@@ -16,20 +16,5 @@
     "expected": {"00": "0", "01": "1", "10": "1", "11": "0"}
   },
   "reference": "circuits/xor_reference.json",
-  "why": "Почему при A = B выход равен 0?",
-  "video": {
-    "src": "video/xor_basic.mp4",
-    "subtitles": "video/xor_basic.ru.vtt",
-    "chapters": [
-      {
-        "step": 1,
-        "title": "Добавь два NOT и два AND",
-        "start": 0,
-        "doneWhen": {"components": {"not": 2, "and": 2}}
-      },
-      {"step": 2, "title": "Соедини входы с элементами", "start": 6, "doneWhen": {"minWires": 6}},
-      {"step": 3, "title": "Добавь OR и подключи выход Y", "start": 12, "doneWhen": {"outputConnected": "Y"}},
-      {"step": 4, "title": "Проверь таблицу истинности", "start": 18}
-    ]
-  }
+  "why": "Почему при A = B выход равен 0?"
 }
