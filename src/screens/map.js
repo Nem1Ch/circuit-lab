@@ -1,6 +1,7 @@
 import { loadData, esc, asset } from '../util.js';
 import { loadProgress } from '../storage.js';
 import { t } from '../i18n.js';
+import { accountsOn, currentUser } from '../account.js';
 
 // Цвет зоны — как у её значка
 const TINT = { logic: '#2563eb', combo: '#0ea5a4', memory: '#7c3aed', registers: '#ea580c', counter: '#d97706' };
@@ -26,6 +27,7 @@ export async function showMap(app) {
       <div class="total"><div class="total-bar"><i style="width:${pct}%"></i></div>
         <span class="muted">${t('built', { done, all: all.length })}</span></div>
     </section>
+    ${accountsOn && !currentUser() ? `<div class="notice guest-notice"><span class="notice-ico" aria-hidden="true">👤</span><div>${t('guestHint')}</div></div>` : ''}
     <div class="notice video-notice"><span class="notice-ico" aria-hidden="true">🎬</span><div><b>${t('videoNoticeTitle')}</b> ${t('videoNoticeText')} <span class="muted">${t('videoRu')}</span></div></div>
     <div class="features">
       <a class="feature" href="#/theory"><span class="f-ico" aria-hidden="true">📖</span><b>${t('navTheory')}</b><span class="muted">${t('featTheory')}</span></a>

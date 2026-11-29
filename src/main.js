@@ -7,6 +7,8 @@ import { showPreview } from './screens/preview.js';
 import { showTheory } from './screens/theory.js';
 import { showExam } from './screens/exam.js';
 import { showCards } from './screens/cards.js';
+import { showAccount } from './screens/account.js';
+import { accountsOn, currentUser, getSyncState, syncOnStart } from './account.js';
 import { currentTheme, applyTheme, toggleTheme } from './theme.js';
 import { esc, asset } from './util.js';
 import { t, lang, setLang } from './i18n.js';
@@ -17,6 +19,7 @@ setLang(lang);
 applyTheme(currentTheme());
 
 const SUN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>';
+const USER = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
 const MOON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>';
 
 // Верхняя панель: логотип, разделы и переключатель языка RU / KZ
@@ -34,6 +37,7 @@ function renderTop() {
         <a href="#/oral"${cur('oral')}>${t('navOral')}</a>
         <a href="#/progress"${cur('progress')}>${t('navProgress')}</a>
       </nav>
+      ${accountsOn ? accountBtn(cur('account')) : ''}
       <button type="button" class="theme-btn" data-act="theme" aria-pressed="${currentTheme() === 'dark'}"
         aria-label="${t('themeToggle')}" title="${t(currentTheme() === 'dark' ? 'themeLight' : 'themeDark')}">${currentTheme() === 'dark' ? SUN : MOON}</button>
       <div class="lang" role="group" aria-label="${t('langLabel')}">
@@ -48,6 +52,15 @@ function renderTop() {
     route();
   }));
 }
+
+// Кнопка аккаунта: «Войти» для гостя, ник и точка синхронизации — после входа
+function accountBtn(active) {
+  const user = currentUser();
+  const label = user ? user.nick : t('navLogin');
+  return `<a class="acc-btn${user ? ' in' : ''}" href="#/account"${active} title="${esc(user ? `${user.nick} · ${t(`sync.${getSyncState()}`)}` : t('navLogin'))}">
+    ${USER}<span class="acc-name">${esc(label)}</span>${user ? `<i class="sync-dot" data-state="${getSyncState()}"></i>` : ''}</a>`;
+}
+window.addEventListener('account-change', renderTop);
 
 // Хеш-маршруты (#/mission/m_xor_basic) работают на GitHub Pages
 // без настройки сервера и не ломаются при обновлении страницы.
@@ -66,6 +79,7 @@ async function route() {
     else if (screen === 'theory') await showTheory(view, id);
     else if (screen === 'exam') await showExam(view);
     else if (screen === 'cards') await showCards(view);
+    else if (screen === 'account') await showAccount(view);
     else if (screen === 'progress') await showProgress(view);
     else if (screen === 'preview') await showPreview(view, id.split('?')[0]);
     else await showMap(view);
@@ -79,3 +93,5 @@ async function route() {
 
 window.addEventListener('hashchange', route);
 route();
+// Подтягиваем прогресс с других устройств; если что-то пришло — перерисовываем экран
+syncOnStart().then(changed => { if (changed && !['mission', 'exam', 'account'].includes(location.hash.split('/')[1])) route(); });
