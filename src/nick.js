@@ -30,6 +30,21 @@ export const BANNED = [
   // английский
   'fuck', 'fuk', 'fck', 'shit', 'bitch', 'cunt', 'dick', 'cock', 'pussy', 'whore', 'slut', 'nigg', 'nigga', 'faggot',
   'asshole', 'bastard', 'porn', 'sex', 'nazi', 'hitler', 'rape', 'penis', 'vagina', 'dildo', 'boobs', 'tits',
+  // дополнительный список Эльнура (2026-11-29)
+  '1488', 'akendi', 'akennin', 'amyndy', 'asshat', 'biatch', 'bljad', 'blowjob', 'blyad', 'bollock', 'clit',
+  'cocksuck', 'cumshot', 'dalbaeb', 'dolbaeb', 'dumbass', 'fuq', 'fvck', 'gnida', 'gomik', 'gondon', 'handjob',
+  'hentai', 'horny', 'huesos', 'huilo', 'incest', 'itbalasy', 'itinbalasy', 'ittinbalasy', 'jackass', 'jezokshe',
+  'jizz', 'kanshyk', 'kike', 'killyourself', 'kkk', 'kotindi', 'kotine', 'kutak', 'malghun', 'malgun',
+  'masturbat', 'milf', 'motherfuck', 'mraz', 'nahuj', 'nahuy', 'naxui', 'naxuy', 'nude', 'orgasm', 'pedophil',
+  'phuck', 'qanshyq', 'qutaq', 'retard', 'scrotum', 'shalav', 'sheshennin', 'siegheil', 'sigem', 'sikti',
+  'skank', 'suchk', 'testicl', 'tranny', 'twat', 'ublyud', 'uebok', 'wanker', 'xuesos', 'zaeb', 'zhezokshe',
+  'әкеңді', 'әкеңе', 'әкеңнің', 'амынды', 'въеб', 'гитлер', 'гнида', 'гомик', 'далбаеб', 'долбаеб', 'долбоёб',
+  'ёбан', 'ебаш', 'ебыр', 'ёбыр', 'жалаб', 'жезокше', 'жезөкше', 'жоп', 'зигхайл', 'итбалас', 'иттинбаласы',
+  'каншык', 'қаншық', 'кацап', 'қотағ', 'котак', 'көтіңді', 'котине', 'қутағ', 'кутак', 'лошар', 'малғұн',
+  'минет', 'мраз', 'мудач', 'наеб', 'нахер', 'нацист', 'нигер', 'отсос', 'отъеб', 'педофил', 'пздц', 'писька',
+  'писюн', 'подъеб', 'похер', 'проеб', 'разъеб', 'сдохни', 'сигейин', 'сигем', 'сігер', 'сігіл', 'сикейин',
+  'сикти', 'сиктир', 'сиськ', 'съеб', 'трахат', 'трахну', 'убейся', 'ублюд', 'урод', 'фашист', 'херня', 'хую',
+  'шешенди', 'шешеңе', 'шешеннин',
 ];
 
 // Ники, которые нельзя занять целиком (служебные и «пустые»)
@@ -39,6 +54,15 @@ export const RESERVED = [
   'guest', 'гость', 'қонақ', 'user', 'юзер', 'пользователь', 'player', 'игрок', 'ойыншы',
   'test', 'тест', 'name', 'имя', 'аты', 'nick', 'ник', 'nickname', 'никнейм', 'login', 'логин', 'null', 'undefined',
   'qwerty', 'йцукен', 'asdf', 'фыва', 'abc', 'абв', 'aaa', 'ааа', 'xxx', 'ххх',
+  // запрещены только целиком (как часть ника — можно): из списка Эльнура
+  'akmak', 'akymak', 'anal', 'anus', 'aqymaq', 'arse', 'ass', 'blya', 'boner', 'boq', 'chink', 'chmo', 'churka',
+  'coon', 'cum', 'daun', 'donghyz', 'donyz', 'dyke', 'esek', 'eshak', 'eshek', 'esuas', 'fag', 'hach', 'heil',
+  'hoe', 'hohol', 'homo', 'hui', 'ishak', 'isis', 'kys', 'loh', 'lox', 'mal', 'manda', 'mankurt', 'mf', 'negr',
+  'negro', 'onbagan', 'ongbagan', 'paedo', 'pedik', 'pedo', 'prick', 'shoshka', 'shoshqa', 'sik', 'sosi', 'spic',
+  'stfu', 'wank', 'wtf', 'zhid', 'акмак', 'ақмақ', 'акымак', 'ақымақ', 'албасты', 'амың', 'бля', 'боқ', 'даун',
+  'доныз', 'доңыз', 'ёба', 'ёбн', 'елда', 'есек', 'есуас', 'ешак', 'ешек', 'жид', 'ит', 'ишак', 'көт', 'көтін',
+  'лох', 'мал', 'мәңгүрт', 'манда', 'мисыз', 'москаль', 'негр', 'оңбаған', 'путана', 'сік', 'соси', 'хач', 'хер',
+  'хохол', 'хули', 'член', 'чурка', 'шошка', 'шошқа',
 ];
 
 // Похожие буквы: латиница ↔ кириллица, казахские буквы → русские, «цифры вместо букв»
@@ -60,7 +84,12 @@ export function normVariants(text) {
 export const tidyNick = (nick) => String(nick ?? '').trim().replace(/\s+/g, ' ');
 export const nickKey = (nick) => tidyNick(nick).toLowerCase();
 
-const bannedNorm = BANNED.map(normVariants);
+// Слова, которые после «очистки» становятся слишком короткими (1488, kkk),
+// ищем в нике как есть, иначе они запретили бы почти любой ник
+const bannedNorm = BANNED.map(w => {
+  const v = normVariants(w);
+  return v.some(x => x.length < 3) ? { raw: w } : { v };
+});
 
 // Возвращает null, если ник подходит, иначе код причины (тексты — в i18n: nick.<код>)
 export function checkNick(raw) {
@@ -74,7 +103,8 @@ export function checkNick(raw) {
   if (new Set(letters.map(l => l.toLowerCase())).size < 2) return 'junk';
   if (RESERVED.includes(nick.toLowerCase())) return 'reserved';
   const [cyr, lat] = normVariants(nick);
-  if (bannedNorm.some(([bc, bl]) => cyr.includes(bc) || lat.includes(bl))) return 'bad';
+  const low = nick.toLowerCase();
+  if (bannedNorm.some(b => b.raw ? low.includes(b.raw) : cyr.includes(b.v[0]) || lat.includes(b.v[1]))) return 'bad';
   return null;
 }
 

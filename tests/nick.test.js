@@ -46,3 +46,9 @@ test('слияние прогресса: звёзды не теряются, э�
   assert.equal(m.xp, 150 + 100 - 50);
   assert.equal(mergeProgress(acc, acc).xp, 150);
 });
+
+test('ник: дополнительный список — ловит новые слова и не трогает обычные имена', () => {
+  for (const n of ['Lox', 'хач', 'Гитлер1', 'dolbaeb_kz', 'kkk_boy', 'Ali1488', 'Ит баласы', 'ақымақ', 'Мал']) assert.notEqual(checkNick(n), null, n);
+  for (const n of ['Себастьян', 'Глеба', 'Хлебников', 'Котин', 'Semen', 'Kirill', 'Diana', 'Ақмарал', 'Малика', 'Kemal', 'Асель'])
+    assert.equal(checkNick(n), null, n);
+});

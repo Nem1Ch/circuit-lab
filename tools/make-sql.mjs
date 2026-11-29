@@ -74,7 +74,9 @@ begin
   if (select count(distinct c) from regexp_split_to_table(cl_lower(letters), '') c) < 2 then return 'junk'; end if;
   if exists (select 1 from cl_banned where whole and word = cl_lower(n)) then return 'reserved'; end if;
   if exists (select 1 from cl_banned where not whole and (
-       position(cl_norm(word, true) in cl_norm(n, true)) > 0 or position(cl_norm(word, false) in cl_norm(n, false)) > 0))
+       case when char_length(cl_norm(word, true)) < 3 or char_length(cl_norm(word, false)) < 3
+         then position(cl_lower(word) in cl_lower(n)) > 0
+         else position(cl_norm(word, true) in cl_norm(n, true)) > 0 or position(cl_norm(word, false) in cl_norm(n, false)) > 0 end))
     then return 'bad'; end if;
   return null;
 end $$;
