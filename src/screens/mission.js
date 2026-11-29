@@ -103,7 +103,7 @@ export async function showMission(app, id) {
       </section>
       <aside class="video-panel" hidden></aside>
     </div>
-    <footer class="site-footer"><p class="author">${t('author')} <b>Elnur x Claude</b> · ${t('footerShort')}</p></footer>`;
+    <footer class="site-footer"><p class="author">${t('author')} <b>Elnur</b> · ${t('footerShort')}</p></footer>`;
 
   const $ = (sel) => app.querySelector(sel);
   const msg = (cls, text) => { $('.msg').className = 'msg ' + cls; $('.msg').textContent = text; };
