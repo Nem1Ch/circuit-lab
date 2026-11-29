@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { get, set } from 'idb-keyval';
 
 // Весь прогресс — один объект в IndexedDB браузера
@@ -51,7 +52,7 @@ export function exportProgress(progress) {
 export async function importProgress(file) {
   const data = JSON.parse(await file.text());
   if (!data || typeof data.missions !== 'object' || typeof data.questions !== 'object') {
-    throw new Error('Это не файл прогресса CIRCUIT LAB');
+    throw new Error(t('notProgressFile'));
   }
   await saveProgress(data);
 }

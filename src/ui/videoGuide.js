@@ -1,4 +1,5 @@
 import { isStepDone, currentStep } from '../sim/steps.js';
+import { t } from '../i18n.js';
 
 // root — пустой <div>, video — описание видео из JSON миссии (пути уже с BASE_URL),
 // getCircuit — функция, возвращающая текущую схему игрока.
@@ -6,11 +7,11 @@ export function createVideoGuide(root, video, getCircuit) {
   root.innerHTML = `
     <video preload="none" controls playsinline></video>
     <div class="vg-tools">
-      <button type="button" data-act="mystep">Покажи мой шаг</button>
-      <button type="button" data-act="pip">Мини-окно</button>
-      <button type="button" data-act="offline">Сохранить офлайн</button>
-      <label><input type="checkbox" data-act="pause"> Пауза по шагам</label>
-      <select data-act="speed" aria-label="Скорость">
+      <button type="button" data-act="mystep">${t('myStep')}</button>
+      <button type="button" data-act="pip">${t('pip')}</button>
+      <button type="button" data-act="offline">${t('offline')}</button>
+      <label><input type="checkbox" data-act="pause"> ${t('pauseSteps')}</label>
+      <select data-act="speed" aria-label="${t('speed')}">
         <option value="0.5">0.5×</option><option value="0.75">0.75×</option>
         <option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
       </select>
@@ -58,10 +59,10 @@ export function createVideoGuide(root, video, getCircuit) {
     try {
       const cache = await caches.open('videos');
       await cache.add(video.src);
-      e.target.textContent = 'Сохранено ✓';
+      e.target.textContent = t('saved');
     } catch {
       e.target.disabled = false;
-      e.target.textContent = 'Ошибка, ещё раз';
+      e.target.textContent = t('retry');
     }
   });
   root.querySelector('[data-act="speed"]').addEventListener('change', (e) => {

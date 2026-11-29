@@ -1,5 +1,6 @@
-import { loadJSON, esc } from '../util.js';
+import { loadData, esc } from '../util.js';
 import { loadProgress, markQuestion } from '../storage.js';
+import { t } from '../i18n.js';
 
 // Чаще показываем вопросы, которые ещё не открывали или на которых были пробелы
 function pickQuestion(questions, progress) {
@@ -18,25 +19,25 @@ function pickQuestion(questions, progress) {
 }
 
 export async function showOral(app) {
-  const [questions, progress] = await Promise.all([loadJSON('data/questions.json'), loadProgress()]);
+  const [questions, progress] = await Promise.all([loadData('data/questions.json'), loadProgress()]);
   const q = pickQuestion(questions, progress);
 
   app.innerHTML = `
-    <header class="bar"><a href="#/">← Карта</a><h1>Вопросы преподавателя</h1></header>
+    <header class="bar"><a class="back" href="#/">${t('back')}</a><h1>${t('oralTitle')}</h1></header>
     <article class="card">
-      <p class="muted">Вопрос ${q.number} · ${esc(q.topic)}
-        ${q.sourceCoverage !== 'полностью' ? '<span class="badge">Дополнение к лекциям</span>' : ''}</p>
+      <p class="q-meta"><span class="pill">${t('questionN', { n: q.number })}</span> <span class="muted">${esc(q.topic)}</span>
+        ${q.sourceCoverage !== 'полностью' ? `<span class="badge">${t('supplementBadge')}</span>` : ''}</p>
       <h2>${esc(q.question)}</h2>
-      <textarea rows="6" placeholder="Ответь своими словами, потом открой эталон"></textarea>
-      <button type="button" class="primary" data-act="reveal">Показать эталон</button>
+      <textarea rows="6" placeholder="${t('answerPlaceholder')}"></textarea>
+      <button type="button" class="primary" data-act="reveal">${t('reveal')}</button>
       <div class="answer" hidden>
-        <h3>Кратко</h3><p>${esc(q.shortAnswer)}</p>
-        <details><summary>Полный ответ</summary><p>${esc(q.fullAnswer)}</p></details>
-        <h3>Что ты смог объяснить?</h3>
+        <div class="soft-panel"><h3>${t('short')}</h3><p>${esc(q.shortAnswer)}</p></div>
+        <details><summary>${t('full')}</summary><p>${esc(q.fullAnswer)}</p></details>
+        <h3>${t('whatExplained')}</h3>
         ${q.requiredPoints.map((p, i) => `<label class="point"><input type="checkbox" data-i="${i}"> ${esc(p)}</label>`).join('')}
-        ${q.supplement ? `<p class="supplement"><strong>Чего нет в лекциях:</strong> ${esc(q.supplement)}</p>` : ''}
-        <p class="muted">Источник: ${esc(q.source)}</p>
-        <button type="button" class="primary" data-act="save">Сохранить и дальше</button>
+        ${q.supplement ? `<p class="supplement"><strong>${t('notInLectures')}</strong> ${esc(q.supplement)}</p>` : ''}
+        <p class="muted small">${esc(t('sourceLabel', { src: q.source }))}</p>
+        <button type="button" class="primary" data-act="save">${t('saveNext')}</button>
       </div>
     </article>`;
 
