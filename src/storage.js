@@ -9,9 +9,16 @@ export async function loadProgress() {
   return (await get(KEY)) || empty();
 }
 
-export async function saveProgress(progress) {
+// Аккаунт (src/account.js) подписывается сюда, чтобы отправлять прогресс в облако
+const listeners = new Set();
+export const onProgressSaved = (fn) => listeners.add(fn);
+
+export async function saveProgress(progress, { silent = false } = {}) {
   await set(KEY, progress);
+  if (!silent) listeners.forEach(fn => fn(progress));
 }
+
+export const emptyProgress = empty;
 
 // ★ — собрано с видео, ★★ — собрано самостоятельно
 export async function markMission(id, { withVideo }) {

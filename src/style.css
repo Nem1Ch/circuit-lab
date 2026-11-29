@@ -462,3 +462,52 @@ button.big { min-height: 48px; padding: 10px 24px; font-size: 1.02rem; }
 [data-theme="dark"] .slide img, [data-theme="dark"] .lesson img { border-color: #2b3a55; }
 [data-theme="dark"] ::selection { background: #1e40af; color: #fff; }
 .review-item .q-meta { flex-wrap: nowrap; align-items: flex-start; }
+
+/* ===== Аккаунт ===== */
+.acc-btn { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft-2);
+  color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 600; white-space: nowrap; position: relative; }
+.acc-btn:hover, .acc-btn.active { color: var(--accent); border-color: var(--accent); }
+.acc-btn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; flex: none; }
+.acc-btn.in { color: var(--text); }
+.acc-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+.sync-dot[data-state="saving"] { background: var(--on); }
+.sync-dot[data-state="offline"] { background: var(--err); }
+.sync-dot[data-state="idle"] { background: var(--line-2); }
+.guest-notice { background: var(--soft); border: 1px solid #dbe6ff; color: var(--text); }
+.account { max-width: 520px; }
+.acc-card > p:first-child { margin-top: 0; }
+.acc-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; background: var(--soft-2); border: 1px solid var(--line); border-radius: 12px; margin: 12px 0 16px; }
+.acc-tabs button { border: none; background: transparent; min-height: 38px; font-weight: 600; color: var(--muted); justify-content: center; }
+.acc-tabs button[aria-selected="true"] { background: var(--panel); color: var(--accent-2); box-shadow: var(--shadow); }
+.field { display: grid; gap: 6px; margin: 0 0 12px; font-weight: 600; font-size: .92rem; }
+.field input { font: inherit; font-weight: 400; font-size: 1rem; width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px;
+  border: 1px solid var(--line-2); background: var(--soft-2); color: var(--text); }
+.field input:focus { outline: 3px solid rgba(37, 99, 235, .2); border-color: var(--accent); }
+.field input[aria-invalid="true"] { border-color: var(--err); }
+.nick-hint { margin: -6px 0 12px; }
+.nick-hint.bad { color: var(--err); }
+.nick-hint.good { color: var(--ok); }
+.check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; margin-bottom: 8px; }
+.acc-note { color: var(--warn); }
+.acc-user { display: flex; align-items: center; gap: 12px; }
+.acc-user b { display: block; font-size: 1.3rem; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 800; font-size: 1.3rem; flex: none; }
+.sync-line { color: var(--ok); min-height: 1.4em; margin: 10px 0 0; }
+.sync-line[data-state="saving"] { color: var(--warn); }
+.sync-line[data-state="offline"] { color: var(--err); }
+.players-count { margin-top: 14px; }
+@media (max-width: 760px) {
+  .acc-name { max-width: 90px; }
+  .acc-btn { margin-left: auto; }
+  .acc-btn + .theme-btn { margin-left: 0; }
+}
+[data-theme="dark"] .guest-notice { border-color: #1e3a8a; }
+[data-theme="dark"] .acc-tabs button[aria-selected="true"] { background: var(--line); }
+[data-theme="dark"] .acc-note { color: #fbbf24; }
+[data-theme="dark"] .sync-line { color: #4ade80; }
+@media (max-width: 440px) {
+  .acc-btn { width: 38px; padding: 0; justify-content: center; }
+  .acc-name { display: none; }
+  .sync-dot { position: absolute; top: 4px; right: 4px; }
+}
