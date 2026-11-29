@@ -11,7 +11,11 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--bg); min-height: 100vh; line-height: 1.5; }
+body { margin: 0; background: var(--bg); min-height: 100vh; line-height: 1.5; overflow-wrap: break-word; }
+/* Телефон: страница никогда не листается вбок — широкие таблицы листаются внутри своей рамки */
+html, body { overflow-x: clip; }
+img, video { max-width: 100%; }
+.table-wrap { max-width: 100%; -webkit-overflow-scrolling: touch; }
 #app { max-width: 1200px; margin: 0 auto; padding: 8px 20px 40px; }
 a { color: var(--accent); }
 h1, h2, h3 { letter-spacing: -.01em; }
@@ -69,7 +73,7 @@ button:disabled { opacity: .6; cursor: default; }
 .video-notice .muted { color: #9a3412; opacity: .8; }
 .video-notice.small { display: block; padding: 10px 14px; margin: 10px 0; font-size: .95em; }
 
-.zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+.zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 16px; }
 .zone, .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
 .zone-head { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; margin-bottom: 12px; }
 .zone-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--tint); }
@@ -101,8 +105,10 @@ button:disabled { opacity: .6; cursor: default; }
 .task-label { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 4px; }
 .lesson { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 18px; margin: 10px 0; box-shadow: var(--shadow); }
 .lesson summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
-.lesson-grid { display: grid; grid-template-columns: 1fr; gap: 16px; padding-bottom: 14px; }
-@media (min-width: 900px) { .lesson-grid { grid-template-columns: 3fr 2fr; } }
+.lesson-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-bottom: 14px; }
+@media (min-width: 900px) { .lesson-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+.lesson-grid > * { min-width: 0; }
+.lesson .table-wrap { margin: 6px 0 4px; }
 .lesson img { width: 100%; height: auto; background: #fff; border-radius: 12px; border: 1px solid var(--line); }
 .state-table { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .state-table th, .state-table td { border-bottom: 1px solid var(--line); padding: 5px 12px; text-align: center; }
@@ -192,7 +198,8 @@ button:disabled { opacity: .6; cursor: default; }
   .topbar-in { padding: 8px 16px; gap: 10px; flex-wrap: wrap; }
   .topnav { order: 3; width: 100%; margin-left: 0; justify-content: space-between; }
   .lang { margin-left: auto; }
-  .zones { grid-template-columns: 1fr; }
+  .zones { grid-template-columns: minmax(0, 1fr); }
+  .zone { min-width: 0; }
   .workspace.with-video { display: flex; flex-direction: column-reverse; }
   .video-panel { position: sticky; top: 0; z-index: 10; padding-bottom: 6px; }
   .video-panel video { max-height: 32vh; }
@@ -269,7 +276,7 @@ button:disabled { opacity: .6; cursor: default; }
 .page-head { padding: 24px 0 18px; }
 .page-head h1 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); margin: 12px 0 6px; font-weight: 800; }
 .page-head .lead { color: var(--muted); max-width: 720px; margin: 0 0 16px; }
-.theory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+.theory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 16px; align-items: start; }
 .theory-sec { margin: 0; }
 .theory-sec h2 { margin: 2px 0 4px; }
 .theory-sec > .muted { margin: 0 0 12px; font-size: .92rem; }
@@ -390,7 +397,7 @@ button.big { min-height: 48px; padding: 10px 24px; font-size: 1.02rem; }
 @media (prefers-reduced-motion: reduce) { .flash-in { transition: none; } .timer.low { animation: none; } }
 
 @media (max-width: 900px) {
-  .theory-layout { grid-template-columns: 1fr; gap: 12px; padding-top: 10px; }
+  .theory-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 10px; }
   .toc { position: static; max-height: none; }
 }
 @media (max-width: 760px) {
@@ -563,3 +570,22 @@ button.big { min-height: 48px; padding: 10px 24px; font-size: 1.02rem; }
 .guest-video { margin: 16px 0; }
 .guest-video h2 { font-size: 1.1rem; }
 .guest-video video { width: 100%; max-width: 820px; border-radius: 12px; background: #000; display: block; }
+
+/* ===== Телефон: шапка =====
+   Верхняя строка: логотип, вход, тема, RU/KZ. Ниже все разделы, переносятся на вторую строку
+   (не прячутся за край экрана). Шапка не липнет к верху, чтобы не закрывать видео и схему. */
+@media (max-width: 760px) {
+  .topbar { position: static; }
+  .topbar-in { gap: 8px; padding: 8px 12px; }
+  .brand { gap: 8px; font-size: .95rem; }
+  .brand img { width: 30px; height: 30px; }
+  .acc-btn, .theme-btn { height: 36px; min-height: 36px; }
+  .theme-btn { width: 36px; }
+  .lang button { padding: 2px 10px; }
+  .topnav { order: 3; width: 100%; flex-wrap: wrap; overflow: visible; justify-content: flex-start; gap: 2px 4px; }
+  .topnav a { padding: 5px 9px; font-size: .9rem; }
+}
+@media (max-width: 440px) { .acc-btn { width: 36px; } }
+@media (max-width: 360px) {
+  .brand span { display: none; }
+}
