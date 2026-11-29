@@ -57,7 +57,7 @@ export async function showMap(app) {
       }).join('')}
     </div>
     <footer class="site-footer">
-      <p class="author">${t('author')} <b>Elnur x Claude</b></p>
+      <p class="author">${t('author')} <b>Elnur</b></p>
       <p class="disclaimer"><b>${t('disclaimerTitle')}</b> ${t('disclaimer')}</p>
     </footer>`;
 }
