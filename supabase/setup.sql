@@ -494,7 +494,8 @@ begin
   return tok;
 end $$;
 
--- Регистрация: ник + пароль; гостевой прогресс сразу кладём в аккаунт
+-- Регистрация: ник + пароль; гостевой прогресс сразу кладём в аккаунт.
+-- Всего не больше 500 аккаунтов (лимит в src/nick.js → MAX_PLAYERS).
 create or replace function public.cl_register(p_nick text, p_pass text, p_progress jsonb default '{}'::jsonb)
 returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 declare
@@ -507,6 +508,12 @@ begin
   if p_progress is null or jsonb_typeof(p_progress) <> 'object' then p_progress := '{}'::jsonb; end if;
   if octet_length(p_progress::text) > 262144 then return jsonb_build_object('error', 'TOO_BIG'); end if;
   if exists (select 1 from cl_players where nick_key = cl_lower(n)) then return jsonb_build_object('error', 'TAKEN'); end if;
+  -- Лимит аккаунтов: считаем, сколько игроков сейчас в таблице (удалённые освобождают место).
+  -- Блокировка нужна, чтобы две одновременные регистрации не проскочили 500-е место вдвоём.
+  perform pg_advisory_xact_lock(hashtext('cl_register_limit'));
+  if (select count(*) from cl_players) >= 500 then
+    return jsonb_build_object('error', 'FULL', 'max', 500);
+  end if;
   insert into cl_players (nick_key, nick, pass_hash, progress)
     values (cl_lower(n), n, crypt(p_pass, gen_salt('bf')), p_progress) returning id into pid;
   return jsonb_build_object('token', cl_new_session(pid), 'nick', n, 'progress', p_progress);
@@ -562,7 +569,7 @@ $$;
 -- Сколько всего зарегистрировано игроков (показывается на странице аккаунта)
 create or replace function public.cl_stats()
 returns jsonb language sql security definer set search_path = public as $$
-  select jsonb_build_object('players', (select count(*) from cl_players));
+  select jsonb_build_object('players', (select count(*) from cl_players), 'max', 500);
 $$;
 
 -- Таблица лидеров: топ-50 по XP и место игрока (если передан токен)
@@ -586,7 +593,8 @@ begin
     'top', coalesce((select jsonb_agg(jsonb_build_object('nick', nick, 'xp', xp, 'missions', missions, 'place', place, 'me', coalesce(id = me_id, false)) order by rn)
                      from ranked where rn <= 50 and xp > 0), '[]'::jsonb),
     'me', (select jsonb_build_object('nick', nick, 'xp', xp, 'missions', missions, 'place', place) from ranked where id = me_id),
-    'players', (select count(*) from cl_players))
+    'players', (select count(*) from cl_players),
+    'max', 500)
   into result;
   return result;
 end $$;

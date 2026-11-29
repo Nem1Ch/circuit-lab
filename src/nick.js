@@ -6,6 +6,9 @@ export const NICK_MIN = 3;
 export const NICK_MAX = 20;
 export const PASS_MIN = 4;
 export const PASS_MAX = 64;
+// Сколько аккаунтов можно создать всего. Когда места кончились, регистрация закрыта,
+// пока автор не удалит часть аккаунтов в Supabase (считаются текущие строки, а не счётчик).
+export const MAX_PLAYERS = 500;
 
 // Буквы: латиница, русский и казахский алфавит
 export const LETTERS = 'A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі';
