@@ -15,10 +15,10 @@ const AUTHOR = new URLSearchParams(location.search).has('author');
 function lessonHtml(m) {
   if (!m.theory && !m.table && !m.slide) return '';
   const table = m.table ? `
-    <table class="state-table">
+    <div class="table-wrap"><table class="state-table">
       <thead><tr>${m.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
       <tbody>${m.table.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>
-    </table>` : '';
+    </table></div>` : '';
   return `
     <details class="lesson" open>
       <summary>${t('lessonSummary')}</summary>
