@@ -1,5 +1,6 @@
 import { GATES } from './gates.js';
 import { simulate, readLeds, newState } from './simulator.js';
+import { t as tr } from '../i18n.js';
 
 // 1. Структурная проверка: всё ли подключено
 // open — выводы, которые на скрине оставлены свободными (например, «slotId.in2»)
@@ -9,7 +10,7 @@ export function structuralCheck(circuit, open = []) {
   const usedOutputs = new Set();
 
   for (const w of circuit.wires) {
-    if (seenInputs.has(w.to)) problems.push({ pin: w.to, text: 'К одному входу подключено два провода' });
+    if (seenInputs.has(w.to)) problems.push({ pin: w.to, text: tr('twoWires') });
     seenInputs.add(w.to);
     usedOutputs.add(w.from);
   }
@@ -20,8 +21,8 @@ export function structuralCheck(circuit, open = []) {
       if (comp.slot && open.includes(`${comp.slot}.in${k}`)) continue;
       if (!seenInputs.has(pin)) {
         problems.push({ pin, text: comp.type === 'LED'
-          ? `Выход ${comp.id} ни к чему не подключён`
-          : `У элемента ${comp.type} не подключён вход ${gate.pins ? gate.pins[k] : k + 1}` });
+          ? tr('ledOpen', { id: comp.id })
+          : tr('inputOpen', { type: comp.type, pin: gate.pins ? gate.pins[k] : k + 1 }) });
       }
     }
     // «Висящий» элемент: у него есть выходы, но ни один никуда не идёт
@@ -29,7 +30,7 @@ export function structuralCheck(circuit, open = []) {
     if (gate.outputs > 0 && !isSource) {
       let used = false;
       for (let k = 0; k < gate.outputs; k++) if (usedOutputs.has(`${comp.id}.out${k}`)) used = true;
-      if (!used) problems.push({ pin: `${comp.id}.out0`, text: `Выход элемента ${comp.type} никуда не подключён` });
+      if (!used) problems.push({ pin: `${comp.id}.out0`, text: tr('outputOpen', { type: comp.type }) });
     }
   }
   return problems;
@@ -123,8 +124,8 @@ export function compareLayout(circuit, layout) {
     const slot = layout.slots.find(s => s.id === slotId);
     const k = Number(pin.slice(pin.startsWith('in') ? 2 : 3));
     const g = slot && GATES[slot.type];
-    if (pin.startsWith('in')) return g?.pins ? `вход ${g.pins[k]}` : `вход ${k + 1}`;
-    if (g?.outputs === 2) return k ? 'выход Q̄' : 'выход Q';
+    if (pin.startsWith('in')) return tr('pinIn', { pin: g?.pins ? g.pins[k] : k + 1 });
+    if (g?.outputs === 2) return k ? tr('pinOutNQ') : tr('pinOutQ');
     return '';
   };
   const pinName = (p) => {
@@ -134,10 +135,10 @@ export function compareLayout(circuit, layout) {
     return pl ? `${names[id]} (${pl})` : names[id];
   };
   const missing = layout.slots.filter(s => !circuit.components.some(c => c.slot === s.id));
-  if (missing.length) diffs.push(`не поставлены элементы: ${missing.map(s => names[s.id]).join(', ')}`);
+  if (missing.length) diffs.push(tr('missingEls', { list: missing.map(s => names[s.id]).join(', ') }));
   const IO = ['SWITCH', 'CLOCK', 'LED', 'HIGH', 'NSRC'];
   const extra = circuit.components.filter(c => !c.slot && !IO.includes(c.type));
-  if (extra.length) diffs.push(`лишние элементы: ${extra.map(c => c.type).join(', ')} — на скрине их нет`);
+  if (extra.length) diffs.push(tr('extraEls', { list: extra.map(c => c.type).join(', ') }));
 
   const have = new Set(circuit.wires.map(w => {
     const [f, fp] = w.from.split('.'); const [t, tp] = w.to.split('.');
@@ -145,9 +146,9 @@ export function compareLayout(circuit, layout) {
   }));
   const need = new Set(layout.routes.map(r => `${r.from}->${r.to}`));
   const miss = layout.routes.filter(r => !have.has(`${r.from}->${r.to}`));
-  if (miss.length) diffs.push(`нет проводов (${miss.length}): ` + miss.slice(0, 4).map(r => `${pinName(r.from)} → ${pinName(r.to)}`).join('; ') + (miss.length > 4 ? ' …' : ''));
+  if (miss.length) diffs.push(tr('missingWires', { n: miss.length, list: miss.slice(0, 4).map(r => `${pinName(r.from)} → ${pinName(r.to)}`).join('; ') + (miss.length > 4 ? ' …' : '') }));
   const extraW = [...have].filter(h => !need.has(h));
-  if (extraW.length) diffs.push(`на скрине нет проводов: ` + extraW.slice(0, 4).map(h => h.split('->').map(pinName).join(' → ')).join('; '));
+  if (extraW.length) diffs.push(tr('extraWires', { list: extraW.slice(0, 4).map(h => h.split('->').map(pinName).join(' → ')).join('; ') }));
   return diffs;
 }
 
@@ -171,22 +172,22 @@ export function checkMission(circuit, mission) {
 
 // Текст для игрока при ошибке
 export function explainError(result, check) {
-  if (result.reason === 'unstable' && result.step === undefined) return 'Схема не успокаивается (возможна генерация). Проверь обратные связи.';
+  if (result.reason === 'unstable' && result.step === undefined) return tr('unstableGen');
   if (result.row !== undefined) {
     const ins = check.inputs.map((id, i) => `${id}=${result.row[i]}`).join(', ');
     const exp = check.outputs.map((id, i) => `${id}=${result.expected[i]}`).join(', ');
     const got = check.outputs.map((id, i) => `${id}=${result.got[i]}`).join(', ');
-    return `Схема работает неправильно — переделай: при ${ins} ожидается ${exp}, у тебя ${got}.`;
+    return tr('wrongRow', { ins, exp, got });
   }
   // Последовательностная схема: показываем, какие входы подавали и после какого шага разошлось
   const step = check.steps[result.step - 1] || {};
   const set = Object.entries(step.set || {}).map(([k, v]) => `${k}=${v}`).join(', ');
   const outs = (bits) => check.outputs.map((id, i) => `${id}=${bits[i]}`).join(', ');
   const where = check.type === 'states'
-    ? `на шаге ${result.step}${set ? ` (${set})` : ''}`
-    : `после такта ${result.step}${set ? ` (при ${set})` : ''}`;
+    ? tr('atStep', { n: result.step }) + (set ? ` (${set})` : '')
+    : tr('afterTick', { n: result.step }) + (set ? ` (${tr('atSet', { set })})` : '');
   if (result.reason === 'unstable') {
-    return `Схема не успокаивается ${where} — выходы переключаются без конца (гонка сигналов). Проверь обратные связи.`;
+    return tr('unstableAt', { where });
   }
-  return `Схема работает неправильно — переделай: ${where} ожидается ${outs(result.expected)}, у тебя ${outs(result.got)}.`;
+  return tr('wrongAt', { where, exp: outs(result.expected), got: outs(result.got) });
 }

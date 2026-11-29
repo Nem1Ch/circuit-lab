@@ -1,24 +1,34 @@
-import { loadJSON, esc } from '../util.js';
+import { loadData, esc } from '../util.js';
 import { loadProgress, exportProgress, importProgress } from '../storage.js';
+import { t } from '../i18n.js';
 
 export async function showProgress(app) {
-  const [questions, progress] = await Promise.all([loadJSON('data/questions.json'), loadProgress()]);
+  const [questions, progress] = await Promise.all([loadData('data/questions.json'), loadProgress()]);
   const weak = questions.filter(q => {
     const p = progress.questions[q.id];
     return p && p.lastScore < p.max;
   });
 
   app.innerHTML = `
-    <header class="bar"><a href="#/">← Карта</a><h1>Прогресс</h1></header>
-    <p><b>${progress.xp} XP</b> · миссий пройдено: ${Object.keys(progress.missions).length}
-       · вопросов отвечено: ${Object.keys(progress.questions).length} из ${questions.length}</p>
-    <h2>Слабые темы</h2>
-    ${weak.length ? `<ul>${weak.map(q => `<li>${q.number}. ${esc(q.question)}</li>`).join('')}</ul>` : '<p class="muted">Пока нет.</p>'}
-    <h2>Резервная копия</h2>
-    <p class="muted">Прогресс хранится только в этом браузере. Сохрани файл, чтобы перенести его на другое устройство.</p>
-    <button type="button" data-act="export">Скачать прогресс</button>
-    <label class="file">Загрузить из файла <input type="file" accept=".json" hidden></label>
-    <p class="msg" role="status"></p>`;
+    <header class="bar"><a class="back" href="#/">${t('back')}</a><h1>${t('progressTitle')}</h1></header>
+    <div class="stats">
+      <div class="stat"><b>${progress.xp}</b><span>XP</span></div>
+      <div class="stat"><b>${Object.keys(progress.missions).length}</b><span>${t('statMissions')}</span></div>
+      <div class="stat"><b>${Object.keys(progress.questions).length}</b><span>${t('statQuestions')} ${t('ofN', { n: questions.length })}</span></div>
+    </div>
+    <section class="card">
+      <h2>${t('weakTopics')}</h2>
+      ${weak.length ? `<ul>${weak.map(q => `<li>${q.number}. ${esc(q.question)}</li>`).join('')}</ul>` : `<p class="muted">${t('none')}</p>`}
+    </section>
+    <section class="card">
+      <h2>${t('backup')}</h2>
+      <p class="muted">${t('backupText')}</p>
+      <div class="actions">
+        <button type="button" data-act="export">${t('downloadProgress')}</button>
+        <label class="file">${t('uploadProgress')} <input type="file" accept=".json" hidden></label>
+      </div>
+      <p class="msg" role="status"></p>
+    </section>`;
 
   app.querySelector('[data-act="export"]').addEventListener('click', () => exportProgress(progress));
   app.querySelector('input[type="file"]').addEventListener('change', async (e) => {

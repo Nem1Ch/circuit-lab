@@ -1,4 +1,5 @@
-import { loadJSON, esc, asset } from '../util.js';
+import { loadJSON, loadData, esc, asset } from '../util.js';
+import { t } from '../i18n.js';
 import { simulate, newState, readLeds } from '../sim/simulator.js';
 import { checkMission, explainError } from '../sim/check.js';
 import { createEditor } from '../ui/editor.js';
@@ -20,28 +21,23 @@ function lessonHtml(m) {
     </table>` : '';
   return `
     <details class="lesson" open>
-      <summary>Теория и схема со слайда</summary>
+      <summary>${t('lessonSummary')}</summary>
       <div class="lesson-grid">
         <div>${(m.theory || []).map(p => `<p>${esc(p)}</p>`).join('')}${table}</div>
-        ${m.slide ? `<img src="${asset(m.slide)}" alt="Слайд лекции: ${esc(m.title)}" loading="lazy">` : ''}
+        ${m.slide ? `<img src="${asset(m.slide)}" alt="${esc(t('slideAlt', { title: m.title }))}" loading="lazy">` : ''}
       </div>
     </details>`;
 }
 
-// Названия элементов на кнопках палитры — как в лекциях
-const PALETTE_NAMES = {
-  AND: 'И (&)', AND3: 'И, 3 входа', AND4: 'И, 4 входа', OR: 'ИЛИ (1)', OR3: 'ИЛИ, 3 входа', OR4: 'ИЛИ, 4 входа',
-  NAND: 'И-НЕ', NAND3: 'И-НЕ, 3 входа', NOR: 'ИЛИ-НЕ', NOT: 'НЕ (инвертор)', XOR: 'Искл. ИЛИ',
-  RSL: 'RS-триггер', RSCL: 'RS-триггер с C', DL: 'D-триггер (по уровню)', DMS: 'D-триггер TT',
-  RSCMS: 'RS-триггер TT', JKMS: 'JK-триггер TT', JKSR: 'JK-триггер с Sa, R', JKSRN: 'JK-триггер с S̅a, R̅',
-  DFFC: 'D-триггер (фронт)', DFF: 'D-триггер', TFF: 'T-триггер', JKFF: 'JK-триггер', LE2: 'ЛЭ-2', ANDOR43: 'И-ИЛИ',
-};
+// Названия элементов на кнопках палитры — как в лекциях (словарь i18n, ключи pal.*)
+const PALETTE_TYPES = ['AND', 'AND3', 'AND4', 'OR', 'OR3', 'OR4', 'NAND', 'NAND3', 'NOR', 'NOT', 'XOR',
+  'RSL', 'RSCL', 'DL', 'DMS', 'RSCMS', 'JKMS', 'JKSR', 'JKSRN', 'DFFC', 'DFF', 'TFF', 'JKFF', 'LE2', 'ANDOR43'];
 
 // Имя сигнала для диаграммы: «~X_1» → «X̄1»
 const sigName = (c) => (c.label || c.id).replace(/~(\S)/g, '$1\u0305').replace(/_/g, '');
 
 export async function showMission(app, id) {
-  const mission = await loadJSON(`data/missions/${id}.json`);
+  const mission = await loadData(`data/missions/${id}.json`);
   const clock = mission.fixed.find(c => c.type === 'CLOCK');
   // Миссия «как на скрине»: поле в координатах скриншота лекции
   const layout = mission.layout
@@ -49,51 +45,51 @@ export async function showMission(app, id) {
     : null;
   const viewBox = layout ? layout.viewBox.join(' ') : '0 0 640 360';
   const canvasCls = layout ? 'canvas gost' : 'canvas';
-  const names = { ...PALETTE_NAMES, ...(mission.paletteNames || {}) };
+  const names = { ...Object.fromEntries(PALETTE_TYPES.map(k => [k, t('pal.' + k)])), ...(mission.paletteNames || {}) };
   // сколько таких элементов на рисунке — подсказка на кнопке
   const need = {};
   for (const sl of layout?.slots || []) need[sl.type] = (need[sl.type] || 0) + 1;
 
   app.innerHTML = `
-    <header class="bar"><a href="#/">← Карта</a><h1>${esc(mission.title)}</h1></header>
-    ${mission.exam ? `<p class="exam">Контрольные вопросы: ${mission.exam.join(', ')}</p>` : ''}
-    <p class="task">${esc(mission.task)}</p>
-    ${mission.video ? '<p class="notice video-notice small">🎬 Обязательно посмотрите видео-гид (кнопка под схемой), прежде чем собирать.</p>' : ''}
+    <header class="bar"><a class="back" href="#/">${t('back')}</a><h1>${esc(mission.title)}</h1>
+      ${mission.exam ? `<span class="pill">${t('examQuestions', { list: mission.exam.join(', ') })}</span>` : ''}</header>
+    <div class="task"><span class="task-label">${t('taskLabel')}</span>${esc(mission.task)}</div>
+    ${mission.video ? `<p class="notice video-notice small">🎬 ${t('videoNoticeSmall')} <span class="muted">${t('videoRu')}</span></p>` : ''}
     ${lessonHtml(mission)}
     <div class="workspace">
       <section class="board">
         <div class="palette">
-          ${mission.palette.map(t => `<button type="button" class="pal" data-add="${t}">${esc(names[t] || t)}${need[t] ? `<span class="need">×${need[t]}</span>` : ''}</button>`).join('')}
-          <button type="button" data-act="delete">Удалить</button>
-          ${clock ? '<button type="button" data-act="tick">Такт ⏵</button>' : ''}
+          ${mission.palette.map(tp => `<button type="button" class="pal" data-add="${tp}">${esc(names[tp] || tp)}${need[tp] ? `<span class="need">×${need[tp]}</span>` : ''}</button>`).join('')}
+          <button type="button" class="danger" data-act="delete">${t('delete')}</button>
+          ${clock ? `<button type="button" data-act="tick">${t('tick')}</button>` : ''}
         </div>
         ${layout ? `<div class="gost-tools">
-          <label><input type="checkbox" id="opt-overlay" data-act="overlay"> Калька со скрина</label>
-          <label><input type="checkbox" id="opt-plain" data-act="plain"> Без подсветки сигналов</label>
-          <button type="button" class="ghost" data-act="hint">Подсказка: следующий провод</button>
+          <label><input type="checkbox" id="opt-overlay" data-act="overlay"> ${t('overlay')}</label>
+          <label><input type="checkbox" id="opt-plain" data-act="plain"> ${t('plain')}</label>
+          <button type="button" class="ghost" data-act="hint">${t('hintBtn')}</button>
         </div>
-        <p class="hint-line muted">Нажми на элемент в палитре — он встанет на своё место. Провод: нажми на выход, потом на вход. Входы схемы переключаются нажатием на букву.</p>` : ''}
+        <p class="hint-line muted">${t('hintLine')}</p>` : ''}
         <div class="${layout ? 'sheet' : ''}">
-        <svg class="${canvasCls}" viewBox="${viewBox}" role="img" aria-label="Рабочее поле"></svg>
+        <svg class="${canvasCls}" viewBox="${viewBox}" role="img" aria-label="${t('fieldAria')}"></svg>
         ${layout?.caption ? `<div class="sheet-caption">${esc(layout.caption)}</div>` : ''}
         </div>
         <div class="actions">
-          <button type="button" class="primary" data-act="check">Проверить схему</button>
-          ${mission.video ? '<button type="button" data-act="video">Видео-гид</button>' : ''}
-          <button type="button" data-act="solo" hidden>Повторить без видео</button>
-          ${AUTHOR ? '<button type="button" data-act="export">Скачать схему (JSON)</button>' : ''}
+          <button type="button" class="primary" data-act="check">${t('check')}</button>
+          ${mission.video ? `<button type="button" data-act="video">🎬 ${t('videoGuide')}</button>` : ''}
+          <button type="button" data-act="solo" hidden>${t('solo')}</button>
+          ${AUTHOR ? `<button type="button" data-act="export">${t('exportJson')}</button>` : ''}
         </div>
         <div class="msg" role="status"></div>
         ${mission.timing ? '<div class="timing-wrap"></div>' : ''}
         <div class="after" hidden>
-          <h3>Эталонный вариант</h3>
+          <h3>${t('reference')}</h3>
           <div class="${layout ? 'sheet' : ''}"><svg class="${canvasCls} reference" viewBox="${viewBox}"></svg></div>
-          ${mission.why ? `<p><b>Вопрос:</b> ${esc(mission.why)}</p>` : ''}
+          ${mission.why ? `<p class="why"><b>${t('question')}</b> ${esc(mission.why)}</p>` : ''}
         </div>
       </section>
       <aside class="video-panel" hidden></aside>
     </div>
-    <footer class="site-footer"><p class="author">Автор: <b>Elnur x Claude</b> · сайт на 99% создан ИИ, может содержать ошибки, автор ответственности не несёт</p></footer>`;
+    <footer class="site-footer"><p class="author">${t('author')} <b>Elnur x Claude</b> · ${t('footerShort')}</p></footer>`;
 
   const $ = (sel) => app.querySelector(sel);
   const msg = (cls, text) => { $('.msg').className = 'msg ' + cls; $('.msg').textContent = text; };
@@ -115,7 +111,7 @@ export async function showMission(app, id) {
       const byId = Object.fromEntries(circuit.components.map(c => [c.id, c]));
       const missing = layout.slots.find(s => !circuit.components.some(c => c.slot === s.id));
       if (missing) {
-        msg('warn', `Сначала поставь все элементы: не хватает — ${missing.name || missing.type} (кнопка «${names[missing.type] || missing.type}»).`);
+        msg('warn', t('needAll', { name: missing.name || missing.type, btn: names[missing.type] || missing.type }));
         return;
       }
       const have = new Set(circuit.wires.map(w => {
@@ -124,7 +120,7 @@ export async function showMission(app, id) {
       }));
       const next = layout.routes.find(r => !have.has(`${r.from}->${r.to}`));
       editor.setHint(next || null);
-      msg('', next ? 'Синий пунктир — следующий провод. Проведи его: выход → вход.' : 'Все провода со скрина уже проведены.');
+      msg('', next ? t('hintNext') : t('hintDone'));
     });
   }
   Object.assign(editor.sources, mission.check.initial || {});
@@ -143,8 +139,8 @@ export async function showMission(app, id) {
     if (nowShape !== shape) { state.powered = false; shape = nowShape; }
     const { pins, stable } = simulate(circuit, editor.sources, state);
     editor.setPins(pins);
-    if (!stable) msg('warn', 'Схема не успокаивается: выходы переключаются без конца (гонка сигналов). Проверь обратные связи или смени входы.');
-    else if ($('.msg').classList.contains('warn') && $('.msg').textContent.startsWith('Схема не успокаивается')) msg('', '');
+    if (!stable) msg('warn', t('unstableLive'));
+    else if ($('.msg').classList.contains('warn') && $('.msg').textContent === t('unstableLive')) msg('', '');
     if (timing) timing.record({ ...editor.sources, ...readLeds(circuit, pins) });
     if (guide) guide.refresh();
     if (layout) editor.setHint(null);
@@ -198,12 +194,12 @@ export async function showMission(app, id) {
 
     if (result.status === 'incomplete') {
       attempts -= 1; // незаконченная схема не считается ошибкой
-      msg('warn', 'Схема не закончена: ' + result.problems.map(p => p.text).join('; '));
+      msg('warn', t('incomplete', { list: result.problems.map(p => p.text).join('; ') }));
       return;
     }
     if (result.status === 'notIdentical') {
       attempts -= 1;
-      msg('warn', 'Схема работает правильно, но пока не совпадает со скрином: ' + result.diffs.join('; ') + '.');
+      msg('warn', t('notIdentical', { list: result.diffs.join('; ') }));
       return;
     }
     if (result.status === 'wrong') {
@@ -211,7 +207,7 @@ export async function showMission(app, id) {
       if (attempts >= 2 && !soloMode && mission.video) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = 'Посмотреть этот шаг в видео';
+        btn.textContent = t('watchStep');
         btn.addEventListener('click', () => { openVideo(); guide.showMyStep(); });
         $('.msg').append(' ', btn);
       }
@@ -219,7 +215,7 @@ export async function showMission(app, id) {
     }
 
     const m = await markMission(mission.id, { withVideo: usedVideo });
-    msg('ok', `Схема работает правильно! ${usedVideo ? '★ Собрано с видео' : '★★ Собрано самостоятельно'}`);
+    msg('ok', t('correct', { stars: usedVideo ? t('starsVideo') : t('starsSolo') }));
     await showReference();
     $('[data-act="solo"]').hidden = !usedVideo || m.stars === 2;
   });
@@ -258,7 +254,7 @@ export async function showMission(app, id) {
     if (mission.video) $('[data-act="video"]').hidden = true;
     $('[data-act="solo"]').hidden = true;
     $('.after').hidden = true;
-    msg('', 'Собери схему без видео, чтобы получить ★★.');
+    msg('', t('soloMsg'));
     update();
   });
 }
