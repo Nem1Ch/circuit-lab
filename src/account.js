@@ -1,6 +1,6 @@
 import { ACCOUNTS_URL, ACCOUNTS_KEY } from './config.js';
 import { loadProgress, saveProgress, onProgressSaved, emptyProgress } from './storage.js';
-import { mergeProgress, isEmptyProgress } from './merge.js';
+import { mergeProgress, rebaseProgress, isEmptyProgress } from './merge.js';
 import { checkNick, checkPass, tidyNick, MAX_PLAYERS } from './nick.js';
 
 // Вход по нику + паролю. Гость играет как раньше (прогресс в браузере);
@@ -9,6 +9,7 @@ export const accountsOn = Boolean(ACCOUNTS_URL && ACCOUNTS_KEY);
 
 const SESSION = 'cl-account';   // { token, nick } — кто вошёл в этом браузере
 const DIRTY = 'cl-unsynced';    // '1' — есть изменения, которые ещё не дошли до облака
+const BASE = 'cl-base';         // прогресс, который этот браузер последним видел в облаке
 
 const ls = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -49,15 +50,20 @@ async function rpc(fn, args = {}, { keepalive = false } = {}) {
   return data;
 }
 
-function startSession({ token, nick }) {
+const getBase = () => { try { return JSON.parse(ls.get(BASE)); } catch { return null; } };
+const setBase = (p) => ls.set(BASE, p == null ? null : JSON.stringify(p));
+
+function startSession({ token, nick }, base) {
   ls.set(SESSION, JSON.stringify({ token, nick }));
   ls.set(DIRTY, null);
+  setBase(base);
   setSync('saved');
 }
 
 function dropSession() {
   ls.set(SESSION, null);
   ls.set(DIRTY, null);
+  setBase(null);
   setSync('idle');
 }
 
@@ -67,7 +73,7 @@ export async function register(nick, pass) {
   if (checkPass(pass)) throw new AccountError('PASS');
   const local = await loadProgress(); // прогресс гостя переезжает в новый аккаунт
   const res = await rpc('cl_register', { p_nick: tidyNick(nick), p_pass: pass, p_progress: local });
-  startSession(res);
+  startSession(res, local);
   return { nick: res.nick, moved: !isEmptyProgress(local) };
 }
 
@@ -78,8 +84,8 @@ export async function login(nick, pass) {
   const moved = !isEmptyProgress(local);
   const merged = moved ? mergeProgress(res.progress, local, { guest: true }) : { ...emptyProgress(), ...res.progress };
   await saveProgress(merged, { silent: true });
-  startSession(res);
-  if (moved) await push(merged);
+  startSession(res, res.progress);
+  if (moved) { ls.set(DIRTY, '1'); await sync(); }
   return { nick: res.nick, moved };
 }
 
@@ -100,23 +106,48 @@ export async function playersCount() {
   return { players: r.players, max: r.max || MAX_PLAYERS };
 }
 
-async function push(progress, opts) {
+// Синхронизация: облако — главное. Берём прогресс из базы; если в этом браузере есть
+// ещё не отправленные изменения — добавляем только их (см. rebaseProgress) и отправляем.
+// Так правки в базе (например, админ убрал лишний XP) не откатываются старой копией.
+let running = null;
+function sync(opts) {
+  if (running) return running.then(() => sync(opts));
+  running = doSync(opts).finally(() => { running = null; });
+  return running;
+}
+
+async function doSync(opts) {
   const user = currentUser();
-  if (!user) return;
-  setSync('saving');
+  if (!accountsOn || !user) return false;
+  const dirty = Boolean(ls.get(DIRTY));
+  if (dirty) setSync('saving');
   try {
-    await rpc('cl_save', { p_token: user.token, p_progress: progress }, opts);
-    ls.set(DIRTY, null);
-    setSync('saved');
+    const server = { ...emptyProgress(), ...(await rpc('cl_load', { p_token: user.token })).progress };
+    const local = await loadProgress();
+    const base = getBase();
+    let next = server;
+    if (dirty) next = base ? rebaseProgress(server, local, base) : mergeProgress(server, local);
+    const changed = JSON.stringify(next) !== JSON.stringify(local);
+    if (changed) await saveProgress(next, { silent: true });
+    if (JSON.stringify(next) !== JSON.stringify(server)) {
+      await rpc('cl_save', { p_token: user.token, p_progress: next }, opts);
+    }
+    setBase(next);
+    // за время запроса игрок мог набрать ещё — тогда DIRTY поставит onProgressSaved заново
+    if (JSON.stringify(await loadProgress()) === JSON.stringify(next)) ls.set(DIRTY, null);
+    setSync(ls.get(DIRTY) ? 'saving' : 'saved');
+    if (changed) window.dispatchEvent(new CustomEvent('progress-synced'));
+    return changed;
   } catch (err) {
-    ls.set(DIRTY, '1');
-    if (err.code === 'SESSION') { dropSession(); return; }
-    setSync('offline');
+    if (dirty) ls.set(DIRTY, '1');
+    if (err.code === 'SESSION') dropSession();
+    else setSync('offline');
+    return false;
   }
 }
 
 export async function flush(opts) {
-  if (currentUser()) await push(await loadProgress(), opts);
+  if (currentUser()) await sync(opts);
 }
 
 let timer = null;
@@ -128,30 +159,17 @@ onProgressSaved(() => {
   timer = setTimeout(() => flush(), 1500);
 });
 
-// При открытии сайта подтягиваем то, что сыграно на других устройствах
+// При открытии сайта подтягиваем то, что изменилось в аккаунте (другие устройства, правки в базе)
 export async function syncOnStart() {
-  const user = currentUser();
-  if (!accountsOn || !user) return;
-  try {
-    const res = await rpc('cl_load', { p_token: user.token });
-    const local = await loadProgress();
-    const merged = mergeProgress(res.progress, local);
-    const changed = JSON.stringify(merged) !== JSON.stringify(local);
-    if (changed) await saveProgress(merged, { silent: true });
-    if (JSON.stringify(merged) !== JSON.stringify(res.progress) || ls.get(DIRTY)) await push(merged);
-    else setSync('saved');
-    return changed;
-  } catch (err) {
-    if (err.code === 'SESSION') dropSession();
-    else setSync('offline');
-    return false;
-  }
+  return sync();
 }
 
 if (typeof window !== 'undefined') {
   window.addEventListener('online', () => { if (ls.get(DIRTY)) flush(); });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden' && ls.get(DIRTY)) { clearTimeout(timer); flush({ keepalive: true }); }
+    // вернулись на вкладку — забираем свежий прогресс из облака
+    if (document.visibilityState === 'visible' && currentUser()) sync();
   });
 }
 

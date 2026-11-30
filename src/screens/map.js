@@ -2,6 +2,7 @@ import { loadData, esc, asset } from '../util.js';
 import { loadProgress } from '../storage.js';
 import { t } from '../i18n.js';
 import { accountsOn, currentUser } from '../account.js';
+import { APP_VERSION } from '../update.js';
 
 // Цвет зоны — как у её значка
 const TINT = { logic: '#2563eb', combo: '#0ea5a4', memory: '#7c3aed', registers: '#ea580c', counter: '#d97706' };
@@ -60,6 +61,7 @@ export async function showMap(app) {
     </div>
     <footer class="site-footer">
       <p class="author">${t('author')} <b>Elnur</b></p>
+      <p class="version">${t('version')} ${APP_VERSION}</p>
       <p class="disclaimer"><b>${t('disclaimerTitle')}</b> ${t('disclaimer')}</p>
     </footer>`;
 }
