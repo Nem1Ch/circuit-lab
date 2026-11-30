@@ -1,7 +1,7 @@
 import { ACCOUNTS_URL, ACCOUNTS_KEY } from './config.js';
 import { loadProgress, saveProgress, onProgressSaved, emptyProgress } from './storage.js';
 import { mergeProgress, isEmptyProgress } from './merge.js';
-import { checkNick, checkPass, tidyNick, MAX_PLAYERS } from './nick.js';
+import { checkNick, checkPass, tidyNick, MAX_PLAYERS, NICK_MAX } from './nick.js';
 
 // Вход по нику + паролю. Гость играет как раньше (прогресс в браузере);
 // после входа каждый сохранённый шаг через пару секунд уходит в облако.
@@ -73,6 +73,9 @@ export async function register(nick, pass) {
 
 export async function login(nick, pass) {
   if (!tidyNick(nick) || !pass) throw new AccountError('EMPTY');
+  // Слишком длинные имя/пароль не могут быть настоящими — не отправляем их на сервер
+  if ([...tidyNick(nick)].length > NICK_MAX) throw new AccountError('NO_USER');
+  if (checkPass(pass) === 'long') throw new AccountError('WRONG');
   const res = await rpc('cl_login', { p_nick: tidyNick(nick), p_pass: pass });
   const local = await loadProgress();
   const moved = !isEmptyProgress(local);
