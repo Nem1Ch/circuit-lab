@@ -13,11 +13,13 @@ import { accountsOn, currentUser, getSyncState, syncOnStart } from './account.js
 import { currentTheme, applyTheme, toggleTheme } from './theme.js';
 import { esc, asset } from './util.js';
 import { t, lang, setLang } from './i18n.js';
+import { startUpdates } from './update.js';
 
 const app = document.getElementById('app');
 const top = document.getElementById('topbar');
 setLang(lang);
 applyTheme(currentTheme());
+startUpdates();
 
 const SUN = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>';
 const USER = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
@@ -101,4 +103,8 @@ async function route() {
 window.addEventListener('hashchange', route);
 route();
 // Подтягиваем прогресс с других устройств; если что-то пришло — перерисовываем экран
-syncOnStart().then(changed => { if (changed && !['mission', 'exam', 'account'].includes(location.hash.split('/')[1])) route(); });
+// Прогресс из облака поменялся (вход, другое устройство, правка в базе) — перерисовываем экран,
+// кроме тех, где игрок прямо сейчас что-то делает
+const calmRoute = () => { if (!['mission', 'exam', 'account'].includes(location.hash.split('/')[1])) route(); };
+window.addEventListener('progress-synced', calmRoute);
+syncOnStart();

@@ -27,3 +27,30 @@ export function mergeProgress(a, b, { guest = false } = {}) {
   const xp = guest ? Math.max(a.xp, b.xp, a.xp + b.xp - overlap) : Math.max(a.xp, b.xp);
   return { ...a, ...b, xp, missions, questions, exams };
 }
+
+// Трёхстороннее слияние для вошедшего игрока: облако — главное.
+// server — что сейчас в базе, local — что в этом браузере, base — что этот браузер
+// в последний раз получил из базы / отправил в неё. Из local берём только то, что
+// изменилось ПОСЛЕ base (новые звёзды, ответы, экзамены, прирост XP). Поэтому если
+// админ поменял прогресс в базе, старая копия на ноутбуке его не вернёт обратно.
+export function rebaseProgress(server, local, base) {
+  server = { ...empty(), ...server }; local = { ...empty(), ...local }; base = { ...empty(), ...base };
+  const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  const missions = { ...server.missions };
+  for (const [id, m] of Object.entries(local.missions)) {
+    if (same(m, base.missions[id])) continue;
+    const x = missions[id];
+    missions[id] = x ? { ...x, ...m, stars: Math.max(x.stars || 0, m.stars || 0), attempts: Math.max(x.attempts || 0, m.attempts || 0) } : m;
+  }
+  const questions = { ...server.questions };
+  for (const [id, q] of Object.entries(local.questions)) {
+    if (same(q, base.questions[id])) continue;
+    if (!questions[id] || (q.attempts || 0) >= (questions[id].attempts || 0)) questions[id] = q;
+  }
+  const key = (e) => `${e.date}|${e.score}|${e.total}`;
+  const known = new Set([...base.exams, ...server.exams].map(key));
+  const exams = [...server.exams, ...local.exams.filter(e => !known.has(key(e)))]
+    .sort((x, y) => new Date(x.date) - new Date(y.date)).slice(-20);
+  const gained = Math.max(0, (local.xp || 0) - (base.xp || 0));
+  return { ...local, ...server, xp: (server.xp || 0) + gained, missions, questions, exams };
+}
