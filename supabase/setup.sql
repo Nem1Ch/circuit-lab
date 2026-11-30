@@ -30,7 +30,10 @@ create table if not exists public.cl_banned (word text primary key, whole boolea
 alter table public.cl_players enable row level security;
 alter table public.cl_sessions enable row level security;
 alter table public.cl_banned enable row level security;
-revoke all on public.cl_players, public.cl_sessions, public.cl_banned from anon, authenticated;
+revoke all on public.cl_players, public.cl_sessions, public.cl_banned from public, anon, authenticated;
+revoke all on all sequences in schema public from public, anon, authenticated;
+-- В схеме public посторонние не могут создавать свои таблицы и функции
+revoke create on schema public from public, anon, authenticated;
 
 truncate public.cl_banned;
 insert into public.cl_banned (word, whole) values
@@ -450,12 +453,14 @@ insert into public.cl_banned (word, whole) values
 on conflict (word) do nothing;
 
 -- нижний регистр, не зависящий от настроек базы (кириллица и казахские буквы)
-create or replace function public.cl_lower(t text) returns text language sql immutable as $$
+create or replace function public.cl_lower(t text) returns text language sql immutable
+set search_path = pg_catalog as $$
   select lower(translate(t, 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ', 'абвгдеёжзийклмнопрстуфхцчшщъыьэюяәғқңөұүһі'));
 $$;
 
 -- та же «очистка», что normVariants() в src/nick.js
-create or replace function public.cl_norm(t text, cyr boolean) returns text language sql immutable as $$
+create or replace function public.cl_norm(t text, cyr boolean) returns text language sql immutable
+set search_path = pg_catalog as $$
   select regexp_replace(regexp_replace(
     translate(translate(translate(public.cl_lower(t), 'әғқңөұүһіё', 'агкноуухие'), '013457@$', 'oieastas'),
       case when cyr then 'aeopcxykmthb' else 'аеорсхукмтнв' end,
@@ -465,7 +470,7 @@ $$;
 
 -- null — ник подходит, иначе код причины (как checkNick() в src/nick.js)
 create or replace function public.cl_nick_error(p_nick text) returns text language plpgsql stable
-set search_path = public as $$
+set search_path = pg_catalog, public, extensions, pg_temp as $$
 declare
   n text := regexp_replace(btrim(coalesce(p_nick, '')), '\s+', ' ', 'g');
   letters text;
@@ -485,8 +490,14 @@ begin
   return null;
 end $$;
 
+-- Токен входа — ровно 48 шестнадцатеричных символов (так его создаёт cl_new_session)
+create or replace function public.cl_token_ok(p_token text) returns boolean language sql immutable
+set search_path = pg_catalog as $$
+  select p_token is not null and p_token ~ '^[0-9a-f]{48}$';
+$$;
+
 create or replace function public.cl_new_session(p_player bigint) returns text language plpgsql
-set search_path = public, extensions as $$
+set search_path = pg_catalog, public, extensions, pg_temp as $$
 declare tok text := encode(gen_random_bytes(24), 'hex');
 begin
   delete from cl_sessions where player_id = p_player and created_at < now() - interval '365 days';
@@ -497,7 +508,8 @@ end $$;
 -- Регистрация: ник + пароль; гостевой прогресс сразу кладём в аккаунт.
 -- Всего не больше 500 аккаунтов (лимит в src/nick.js → MAX_PLAYERS).
 create or replace function public.cl_register(p_nick text, p_pass text, p_progress jsonb default '{}'::jsonb)
-returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+returns jsonb language plpgsql security definer
+set search_path = pg_catalog, public, extensions, pg_temp as $$
 declare
   n text := regexp_replace(btrim(coalesce(p_nick, '')), '\s+', ' ', 'g');
   err text := cl_nick_error(p_nick);
@@ -521,9 +533,12 @@ end $$;
 
 -- Вход: после 5 неверных паролей подряд ник блокируется на 10 минут (защита от подбора)
 create or replace function public.cl_login(p_nick text, p_pass text)
-returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+returns jsonb language plpgsql security definer
+set search_path = pg_catalog, public, extensions, pg_temp as $$
 declare p cl_players;
 begin
+  if char_length(coalesce(p_nick, '')) > 100 then return jsonb_build_object('error', 'NO_USER'); end if;
+  if char_length(coalesce(p_pass, '')) > 64 then return jsonb_build_object('error', 'WRONG'); end if;
   select * into p from cl_players where nick_key = cl_lower(regexp_replace(btrim(coalesce(p_nick, '')), '\s+', ' ', 'g'));
   if not found then return jsonb_build_object('error', 'NO_USER'); end if;
   if p.locked_until is not null and p.locked_until > now() then
@@ -540,18 +555,22 @@ begin
 end $$;
 
 create or replace function public.cl_load(p_token text)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer
+set search_path = pg_catalog, public, extensions, pg_temp as $$
 declare p cl_players;
 begin
+  if not cl_token_ok(p_token) then return jsonb_build_object('error', 'SESSION'); end if;
   select pl.* into p from cl_sessions s join cl_players pl on pl.id = s.player_id where s.token = p_token;
   if not found then return jsonb_build_object('error', 'SESSION'); end if;
   return jsonb_build_object('nick', p.nick, 'progress', p.progress);
 end $$;
 
 create or replace function public.cl_save(p_token text, p_progress jsonb)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer
+set search_path = pg_catalog, public, extensions, pg_temp as $$
 declare pid bigint;
 begin
+  if not cl_token_ok(p_token) then return jsonb_build_object('error', 'SESSION'); end if;
   select player_id into pid from cl_sessions where token = p_token;
   if not found then return jsonb_build_object('error', 'SESSION'); end if;
   if p_progress is null or jsonb_typeof(p_progress) <> 'object' then return jsonb_build_object('error', 'BAD'); end if;
@@ -561,33 +580,43 @@ begin
 end $$;
 
 create or replace function public.cl_logout(p_token text)
-returns jsonb language sql security definer set search_path = public as $$
-  delete from cl_sessions where token = p_token;
+returns jsonb language sql security definer
+set search_path = pg_catalog, public, extensions, pg_temp as $$
+  delete from cl_sessions where cl_token_ok(p_token) and token = p_token;
   select jsonb_build_object('ok', true);
 $$;
 
 -- Сколько всего зарегистрировано игроков (показывается на странице аккаунта)
 create or replace function public.cl_stats()
-returns jsonb language sql security definer set search_path = public as $$
+returns jsonb language sql security definer
+set search_path = pg_catalog, public, extensions, pg_temp as $$
   select jsonb_build_object('players', (select count(*) from cl_players), 'max', 500);
 $$;
 
 -- Таблица лидеров: топ-50 по XP и место игрока (если передан токен)
 create or replace function public.cl_leaderboard(p_token text default null)
-returns jsonb language plpgsql security definer set search_path = public as $$
+returns jsonb language plpgsql security definer
+set search_path = pg_catalog, public, extensions, pg_temp as $$
 declare
   me_id bigint;
   result jsonb;
 begin
-  if p_token is not null then select player_id into me_id from cl_sessions where token = p_token; end if;
+  if cl_token_ok(p_token) then select player_id into me_id from cl_sessions where token = p_token; end if;
   with ranked as (
     select id, nick,
-      coalesce((progress->>'xp')::numeric, 0)::bigint as xp,
-      (select count(*) from jsonb_each(coalesce(progress->'missions', '{}'::jsonb)) m where coalesce((m.value->>'stars')::int, 0) > 0) as missions,
-      rank() over (order by coalesce((progress->>'xp')::numeric, 0) desc) as place,
-      row_number() over (order by coalesce((progress->>'xp')::numeric, 0) desc, created_at) as rn
-    from cl_players
-    where jsonb_typeof(progress->'xp') = 'number'
+      xp,
+      (select count(*) from jsonb_each(case when jsonb_typeof(progress->'missions') = 'object' then progress->'missions' else '{}'::jsonb end) m
+        where jsonb_typeof(m.value) = 'object' and jsonb_typeof(m.value->'stars') = 'number' and (m.value->>'stars')::numeric > 0) as missions,
+      rank() over (order by xp desc) as place,
+      row_number() over (order by xp desc, created_at) as rn
+    from (
+      -- XP берём только если это обычное число; огромные значения обрезаем,
+      -- чтобы испорченный прогресс одного игрока не ломал таблицу для всех
+      select id, nick, progress, created_at,
+        least(greatest(floor((progress->>'xp')::numeric), 0), 1000000000)::bigint as xp
+      from cl_players
+      where jsonb_typeof(progress->'xp') = 'number'
+    ) p
   )
   select jsonb_build_object(
     'top', coalesce((select jsonb_agg(jsonb_build_object('nick', nick, 'xp', xp, 'missions', missions, 'place', place, 'me', coalesce(id = me_id, false)) order by rn)
@@ -603,3 +632,5 @@ end $$;
 revoke execute on all functions in schema public from public, anon, authenticated;
 grant execute on function public.cl_register(text, text, jsonb), public.cl_login(text, text), public.cl_load(text),
   public.cl_save(text, jsonb), public.cl_logout(text), public.cl_stats(), public.cl_leaderboard(text) to anon, authenticated;
+-- Функции, которые появятся в будущем, тоже не будут открыты для сайта сами по себе
+alter default privileges in schema public revoke execute on functions from public, anon, authenticated;
